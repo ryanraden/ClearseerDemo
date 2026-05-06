@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clearseer — The right way to ask. Revealed.</title>
+    
+    <!-- Scripts: React 18, Babel, Tailwind, Lucide -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Inter & Fraunces -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fafaf9; margin: 0; padding: 0; scroll-behavior: smooth; transition: font-size 0.2s ease; }
+        .font-serif { font-family: 'Fraunces', serif; }
+        .reveal-gradient { background: radial-gradient(60% 50% at 20% 10%, #fde68a30, transparent), radial-gradient(50% 50% at 90% 30%, #a7f3d030, transparent); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+        /* Replaced initializing message with a React-based loader */
+        .transition-sidebar { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .animate-in { animation-duration: 0.2s; animation-fill-mode: forwards; }
+        .fade-in { animation-name: fadeIn; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Large Text Mode */
+        .large-text .text-base { font-size: 1.125rem; }
+        .large-text .text-sm { font-size: 1rem; }
+        .large-text .text-xs { font-size: 0.875rem; }
+        .large-text .text-4xl { font-size: 2.5rem; }
+        /* Reveal Animation */
+        @keyframes revealText {
+            from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        .animate-reveal { animation: revealText 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        .cs-icon svg { width: 100%; height: 100%; stroke: currentColor; }
+
+        html, body, #root { min-height: 100%; width: 100%; overflow-x: hidden; }
+        * { box-sizing: border-box; }
+        input, textarea, button, pre { max-width: 100%; }
+        .tap-target { min-height: 44px; }
+        .mobile-safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+        .cs-mobile-drawer { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+        @media (max-width: 360px) { .cs-mobile-drawer { width: 100vw !important; max-width: 100vw !important; border-radius: 0 !important; } }
+        .cs-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .cs-scroll-x::-webkit-scrollbar { display: none; }
+        @media (max-width: 640px) {
+            body { font-size: 15px; }
+            .px-12, .px-10, .px-8, .px-6 { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .py-24 { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+            .py-20, .py-16, .py-12, .py-10, .py-8 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+            .p-12, .p-10, .p-8 { padding: 1.25rem !important; }
+            .p-6, .p-5 { padding: 1rem !important; }
+            .mt-16 { margin-top: 3rem !important; }
+            .mt-12, .mt-10 { margin-top: 2rem !important; }
+            .gap-12 { gap: 1.5rem !important; }
+            .gap-8, .gap-6 { gap: 1rem !important; }
+            .text-8xl { font-size: 3rem !important; line-height: 1.05 !important; }
+            .text-6xl { font-size: 2.65rem !important; line-height: 1.06 !important; }
+            .text-5xl { font-size: 2.25rem !important; line-height: 1.08 !important; }
+            .text-4xl { font-size: 1.9rem !important; line-height: 1.12 !important; }
+            .text-3xl { font-size: 1.65rem !important; line-height: 1.15 !important; }
+            .text-2xl { font-size: 1.35rem !important; line-height: 1.2 !important; }
+            .text-xl { font-size: 1.05rem !important; line-height: 1.5 !important; }
+            .h-screen { height: 100dvh !important; }
+            .min-h-screen { min-height: 100dvh !important; }
+            .max-w-\[1600px\], .max-w-7xl, .max-w-6xl, .max-w-3xl, .max-w-lg { max-width: 100% !important; }
+            .grid-cols-4 { grid-template-columns: minmax(0, 1fr) !important; }
+            .col-span-3, .lg\:col-span-4, .lg\:col-span-5, .lg\:col-span-7, .lg\:col-span-8, .lg\:col-span-12 { grid-column: auto !important; }
+            .rounded-3xl { border-radius: 1.25rem !important; }
+            .rounded-2xl { border-radius: 1rem !important; }
+            textarea.h-64 { height: 13rem !important; }
+            pre.text-lg { font-size: 0.92rem !important; line-height: 1.55 !important; }
+            header.absolute { position: relative !important; height: auto !important; padding-top: 1rem !important; padding-bottom: 1rem !important; }
+            header.absolute .font-serif { font-size: 1.55rem !important; }
+            header.sticky { min-height: 3.75rem !important; height: auto !important; padding-top: .55rem !important; padding-bottom: .55rem !important; }
+            header.sticky > div:first-child { min-width: 0; overflow: hidden; }
+            header.sticky span.capitalize { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+            .mobile-stack { flex-direction: column !important; align-items: stretch !important; }
+            .mobile-stack > * { width: 100% !important; justify-content: center !important; }
+        }
+
+
+        /* v12: Flush, stackable mobile/tablet safeguards */
+        .cs-app-shell, .cs-screen, .cs-card-safe { width: 100%; max-width: 100%; min-width: 0; }
+        .cs-wrap-anywhere, .cs-wrap-anywhere * { overflow-wrap: anywhere; word-break: normal; }
+        .cs-mobile-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cs-nav-tile { width: 100%; max-width: 100%; min-width: 0; }
+        .cs-nav-tile-inner, .cs-nav-copy { min-width: 0; max-width: 100%; }
+        .cs-nav-copy span { overflow-wrap: anywhere; }
+        .cs-fluid-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+        .cs-fluid-actions > * { max-width: 100%; }
+        .cs-step-action-bar { display: grid; align-items: center; gap: .75rem; width: 100%; }
+        .cs-guided-action-bar { grid-template-columns: auto auto minmax(9.5rem, 1fr); }
+        .cs-review-action-bar { grid-template-columns: auto minmax(9.5rem, 1fr); }
+        .cs-step-secondary-actions { display: contents; }
+        .cs-step-primary-action { display: flex; justify-content: flex-end; min-width: 0; }
+        .cs-step-primary-action button { min-width: 9.5rem; }
+        @media (max-width: 767px) {
+            .cs-screen { padding-left: clamp(0.875rem, 4vw, 1.25rem) !important; padding-right: clamp(0.875rem, 4vw, 1.25rem) !important; }
+            .cs-mobile-drawer { width: min(100vw, 430px) !important; max-width: 100vw !important; }
+            .cs-flush-card { margin-left: 0 !important; margin-right: 0 !important; width: 100% !important; }
+            .cs-fluid-actions { flex-direction: column !important; align-items: stretch !important; }
+            .cs-fluid-actions > *, .cs-fluid-actions button { width: 100% !important; justify-content: center !important; }
+            .cs-step-action-bar { align-items: stretch !important; gap: .65rem !important; }
+            .cs-guided-action-bar { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+            .cs-review-action-bar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .cs-step-secondary-actions { display: contents !important; }
+            .cs-step-secondary-actions > *, .cs-step-secondary-actions button, .cs-step-primary-action > *, .cs-step-primary-action button { width: 100% !important; min-width: 0 !important; justify-content: center !important; }
+            .cs-step-primary-action { width: 100%; display: flex; }
+            .cs-step-action-bar button { padding-left: .65rem !important; padding-right: .65rem !important; font-size: .82rem !important; gap: .35rem !important; white-space: nowrap !important; }
+            .cs-step-action-bar svg { width: .95rem !important; height: .95rem !important; }
+            .cs-choice-grid { grid-template-columns: minmax(0, 1fr) !important; }
+            .cs-choice-card { min-width: 0; align-items: flex-start !important; gap: .75rem; }
+            .cs-choice-card > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+            .cs-summary-row { grid-template-columns: minmax(0, 1fr) !important; gap: .75rem !important; }
+            .cs-summary-row > * { grid-column: auto !important; min-width: 0; }
+            .cs-chip-row { display: flex; overflow-x: auto; flex-wrap: nowrap !important; -webkit-overflow-scrolling: touch; padding-bottom: .25rem; scrollbar-width: none; }
+            .cs-chip-row::-webkit-scrollbar { display: none; }
+            .cs-chip-row > * { flex: 0 0 auto; }
+        }
+        @media (max-width: 430px) {
+            .cs-mobile-drawer { width: 100vw !important; max-width: 100vw !important; border-radius: 0 !important; }
+            .cs-mobile-drawer .px-5 { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .cs-mobile-nav-grid { grid-template-columns: minmax(0, 1fr) !important; }
+            .cs-mobile-nav-grid > * { grid-column: auto !important; }
+            .cs-nav-tile { min-height: auto !important; padding: .875rem !important; border-radius: 1.1rem !important; }
+            .cs-nav-tile-inner { flex-direction: row !important; align-items: center !important; height: auto !important; gap: .875rem !important; }
+            .cs-nav-copy .cs-hint { margin-top: .15rem !important; }
+            .cs-nav-icon { width: 2.35rem !important; height: 2.35rem !important; border-radius: .9rem !important; }
+            .cs-mobile-brand-title { font-size: 1.45rem !important; }
+            .cs-mobile-brand-subtitle { max-width: 58vw; }
+        }
+        @media (min-width: 431px) and (max-width: 900px) {
+            .cs-mobile-drawer { width: min(88vw, 460px) !important; }
+        }
+
+
+        /* v16: Mobile learning suggestions laid out as balanced stackable cards */
+        .cs-suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .65rem;
+            width: 100%;
+        }
+        .cs-suggestion-card {
+            width: 100%;
+            min-width: 0;
+            min-height: 3.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.25;
+            border-radius: 1rem;
+        }
+        @media (max-width: 380px) {
+            .cs-suggestion-grid { gap: .5rem; }
+            .cs-suggestion-card {
+                min-height: 3.35rem;
+                padding-left: .6rem !important;
+                padding-right: .6rem !important;
+                font-size: .78rem !important;
+                border-radius: .9rem;
+            }
+        }
+        @media (min-width: 768px) {
+            .cs-suggestion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 48rem; }
+            .cs-suggestion-card { justify-content: flex-start; text-align: left; min-height: 3rem; }
+        }
+
+
+        /* v17: Guided interview category selector as balanced 2 x 3 mobile grid */
+        .cs-domain-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .65rem;
+            width: 100%;
+            max-width: 100%;
+        }
+        .cs-domain-tile {
+            width: 100%;
+            min-width: 0;
+            min-height: 3.2rem;
+            padding: .7rem .75rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.15;
+        }
+        .cs-domain-tile .cs-domain-label {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            font-size: .86rem;
+            line-height: 1.15;
+        }
+        @media (max-width: 360px) {
+            .cs-domain-grid { gap: .5rem; }
+            .cs-domain-tile { padding: .65rem .55rem; min-height: 3rem; gap: .4rem; }
+            .cs-domain-tile .cs-domain-label { font-size: .78rem; }
+            .cs-domain-tile svg { width: .95rem !important; height: .95rem !important; }
+        }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            .cs-domain-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+            .cs-domain-tile { min-height: 3.25rem; }
+        }
+        @media (min-width: 1024px) {
+            .cs-domain-grid { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; width: auto; }
+            .cs-domain-tile { width: auto; min-height: auto; padding: .5rem 1rem; border-radius: 9999px; justify-content: flex-start; text-align: left; }
+            .cs-domain-tile .cs-domain-label { font-size: .875rem; white-space: nowrap; }
+        }
+
+        /* v18: Revealed Prompt page mobile stack + no-overhang safeguards */
+        .cs-output-sections {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+        .cs-output-main,
+        .cs-output-aside {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+        .cs-output-tabs {
+            max-width: 100%;
+            min-width: 0;
+        }
+        .cs-output-card,
+        .cs-refine-card {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+        .cs-refine-chip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            width: 100%;
+            max-width: 100%;
+        }
+        .cs-refine-chip-grid > * {
+            min-width: 0;
+            max-width: 100%;
+            white-space: normal;
+        }
+        @media (max-width: 767px) {
+            .cs-output-sections {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1.5rem !important;
+            }
+            .cs-output-main,
+            .cs-output-aside {
+                width: 100% !important;
+                max-width: 100% !important;
+                grid-column: auto !important;
+            }
+            .cs-output-tabs {
+                width: 100% !important;
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: .5rem !important;
+                overflow-x: visible !important;
+            }
+            .cs-output-tabs button {
+                width: 100% !important;
+                min-width: 0 !important;
+                padding-left: .5rem !important;
+                padding-right: .5rem !important;
+                font-size: .78rem !important;
+                white-space: normal !important;
+                line-height: 1.15 !important;
+                text-align: center !important;
+            }
+            .cs-output-card {
+                padding: 1rem !important;
+                min-height: auto !important;
+            }
+            .cs-output-card .font-serif {
+                font-size: 1rem !important;
+                line-height: 1.55 !important;
+            }
+            .cs-output-card p {
+                overflow-wrap: anywhere;
+            }
+            .cs-refine-card {
+                position: static !important;
+                top: auto !important;
+                padding: 1rem !important;
+                box-shadow: 0 12px 36px rgba(28, 25, 23, .06) !important;
+            }
+            .cs-refine-chip-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: .55rem !important;
+                overflow-x: visible !important;
+                flex-wrap: initial !important;
+                padding-bottom: 0 !important;
+            }
+            .cs-refine-chip-grid > * {
+                width: 100% !important;
+                justify-content: center !important;
+                padding-left: .65rem !important;
+                padding-right: .65rem !important;
+                font-size: .78rem !important;
+                line-height: 1.15 !important;
+                min-height: 2.75rem !important;
+                border-radius: 9999px !important;
+            }
+            .cs-refine-card textarea {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+        }
+        @media (max-width: 360px) {
+            .cs-output-tabs button {
+                font-size: .72rem !important;
+                padding-left: .35rem !important;
+                padding-right: .35rem !important;
+            }
+            .cs-refine-chip-grid {
+                gap: .45rem !important;
+            }
+            .cs-refine-chip-grid > * {
+                font-size: .72rem !important;
+                padding-left: .45rem !important;
+                padding-right: .45rem !important;
+            }
+        }
+
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4', 300: '#d6d3d1', 400: '#a8a29e', 500: '#78716c', 600: '#57534e', 700: '#44403c', 800: '#292524', 900: '#1c1917' },
+                        emerald: { 50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script>
+        window.addEventListener('error', function(event) {
+            var root = document.getElementById('root');
+            if (root && (!root.children.length || root.textContent.includes('Loading Clearseer'))) {
+                root.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fafaf9;font-family:Inter,Arial,sans-serif;padding:24px;"><div style="max-width:560px;background:white;border:1px solid #e7e5e4;border-radius:24px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.06);"><h1 style="font-family:serif;font-size:32px;margin:0 0 12px;color:#1c1917;">Clearseer did not load correctly.</h1><p style="color:#57534e;line-height:1.6;margin:0;">Please refresh the page. If this continues, check that the external React, Babel, Tailwind, and Lucide scripts are loading.</p></div></div>';
+            }
+        });
+    </script>
+</head>
+<body>
+    <div id="root"><div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Inter,Arial,sans-serif;color:#57534e;background:#fafaf9;">Loading Clearseer…</div></div>
+
+    <script type="text/babel">
+        if (!window.React || !window.ReactDOM) {
+            throw new Error("React or ReactDOM failed to load. Check CDN/network access.");
+        }
+
+        const { useState, useEffect, useMemo, useRef } = React;
+
+        // --- GLOBAL ICON HANDLER ---
+        // React-safe Lucide renderer. Do NOT call lucide.createIcons() inside React;
+        // it mutates DOM nodes that React owns and can crash route/step transitions.
+        const toLucideKey = (name = "") => String(name).split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+
+        const Icon = ({ name, className = "", strokeWidth = 2.5 }) => {
+            const iconKey = toLucideKey(name);
+            const icon = window.lucide?.icons?.[iconKey] || window.lucide?.icons?.[name];
+
+            if (icon && typeof icon.toSvg === "function") {
+                const svg = icon.toSvg({
+                    width: "100%",
+                    height: "100%",
+                    "stroke-width": strokeWidth,
+                    strokeWidth,
+                    class: "w-full h-full",
+                    "aria-hidden": "true"
+                });
+
+                return (
+                    <span
+                        className={`cs-icon inline-flex shrink-0 transition-all text-stone-900 ${className}`}
+                        aria-hidden="true"
+                        dangerouslySetInnerHTML={{ __html: svg }}
+                    />
+                );
+            }
+
+            return <span className={`inline-flex shrink-0 ${className}`} aria-hidden="true" />;
+        };
+
+        // --- CONSTANTS ---
+        const DOMAINS = [
+            { id: "writing", title: "Writing", blurb: "Emails, memos, posts, hard messages.", icon: "pen-line" },
+            { id: "analysis", title: "Analysis", blurb: "Make sense of data, metrics, or a trend.", icon: "bar-chart-3" },
+            { id: "research", title: "Research", blurb: "Frame the question. Find what's true.", icon: "telescope" },
+            { id: "decision", title: "Decision", blurb: "Weigh options. Decide with clarity.", icon: "scale" },
+            { id: "planning", title: "Planning", blurb: "Turn a goal into ordered next steps.", icon: "clipboard-list" },
+            { id: "learning", title: "Learning", blurb: "Understand a thing, calibrated to you.", icon: "graduation-cap" },
+        ];
+
+        const getDomain = (id) => DOMAINS.find(d => d.id === id) || DOMAINS[0];
+
+        const INITIAL_PROMPTS = [
+            { id: "p1", title: "Lease renewal request to landlord", domain: "writing", updated: "2 hours ago", objective: "Email my landlord requesting a 12-month renewal at the current rent — warm, confident, not pleading.", timesUsed: 1 },
+            { id: "p2", title: "Quarterly variance analysis: Q3", domain: "analysis", updated: "Yesterday", objective: "Figure out why Q3 missed forecast, segmented by region and product line.", timesUsed: 4 },
+            { id: "p3", title: "Teammate performance feedback", domain: "writing", updated: "3 days ago", objective: "Plan a hard conversation with a teammate about declining performance — caring, direct, repair the relationship.", timesUsed: 2 },
+            { id: "p4", title: "Board update: Q3 wins & risks", domain: "writing", updated: "Last week", objective: "Quarterly update for board: three wins, two risks, one ask. Confident, measured, no spin.", timesUsed: 6 },
+            { id: "p5", title: "30/60/90 Day Onboarding Plan", domain: "planning", updated: "2 weeks ago", objective: "30/60/90 plan for a new mid-level engineer joining a growing team.", timesUsed: 3 },
+            { id: "p6", title: "Research brief: Pricing strategy", domain: "research", updated: "Last month", objective: "Frame a research question on B2B SaaS pricing for our segment.", timesUsed: 2 },
+            { id: "p7", title: "Build vs Buy: Internal CRM", domain: "decision", updated: "3 weeks ago", objective: "Strategic memo weighing the trade-offs of building an internal tool vs. a paid solution.", timesUsed: 5 },
+            { id: "p8", title: "Competitive Landscape: Q4 Scan", domain: "research", updated: "1 month ago", objective: "Identify five key players in our pricing tier and summarize their core differentiation.", timesUsed: 2 },
+            { id: "p9", title: "Product Launch Roadmap: v2.0", domain: "planning", updated: "1 month ago", objective: "Phased plan for the v2.0 launch, including dependencies and key milestones.", timesUsed: 8 },
+            { id: "p10", title: "Concept: LLM Context Windows", domain: "learning", updated: "2 months ago", objective: "Plain-English explanation of context windows for a non-technical manager.", timesUsed: 4 },
+            { id: "p11", title: "Decision: Senior vs Mid-level Hire", domain: "decision", updated: "2 months ago", objective: "Weighing the urgency of a project against the long-term cost of a senior hire.", timesUsed: 3 },
+            { id: "p12", title: "Study Plan: Options Greeks", domain: "learning", updated: "3 months ago", objective: "A 4-week learning path to understand Delta, Gamma, and Theta for personal trading.", timesUsed: 1 },
+        ];
+
+        const TEMPLATES = [
+            { id: "t1", title: "Thoughtful work email", domain: "writing", blurb: "When tone matters and you don't have time to redraft." },
+            { id: "t2", title: "Difficult conversation", domain: "writing", blurb: "Walk in clear. Leave the relationship intact." },
+            { id: "t3", title: "Weekly team update", domain: "writing", blurb: "Wins, blockers, asks — every Friday in five minutes." },
+            { id: "t4", title: "Board or investor update", domain: "writing", blurb: "Confident, measured, no spin." },
+            { id: "t5", title: "Variance analysis", domain: "analysis", blurb: "Why did the number miss? Find the real driver." },
+            { id: "t6", title: "Cohort comparison", domain: "analysis", blurb: "Compare two groups without lying with averages." },
+            { id: "t7", title: "Trend explainer", domain: "analysis", blurb: "What changed, when, and likely why." },
+            { id: "t8", title: "Research brief", domain: "research", blurb: "Define the question before you go looking for answers." },
+            { id: "t9", title: "Competitive scan", domain: "research", blurb: "Five players, one page, no fluff." },
+            { id: "t10", title: "Decision memo", domain: "decision", blurb: "Frame the choice. Show the trade-offs. Recommend." },
+            { id: "t11", title: "Build vs. buy", domain: "decision", blurb: "Stop the meeting. Make the call." },
+            { id: "t12", title: "30/60/90 plan", domain: "planning", blurb: "First three months in a new role, ordered." },
+            { id: "t13", title: "Project kickoff doc", domain: "planning", blurb: "Goals, scope, owners, timeline — one page." },
+            { id: "t14", title: "Concept explainer for me", domain: "learning", blurb: "Match the explanation to where I actually am." },
+            { id: "t15", title: "Study plan for a topic", domain: "learning", blurb: "What to read, in what order, with what time." },
+        ];
+        
+        const QUESTIONS = {
+            writing: [
+                { id: 1, label: "Step 1 of 4 · Objective", question: "What are you actually trying to achieve here?", type: "choice", options: ["Send a clear, professional email", "Have a hard conversation with a colleague", "Draft a persuasive memo or proposal", "Update a leadership team or board", "Write a warm, personal message", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 2, label: "Step 2 of 4 · Audience", question: "Who is on the receiving end?", type: "choice", options: ["My direct manager or senior lead", "A peer or close collaborator", "A high-value client or partner", "A total stranger / cold outreach", "A large internal team", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 3, label: "Step 3 of 4 · Tone", question: "How should the message feel?", type: "choice", options: ["Warm, friendly, and approachable", "Direct, professional, and firm", "Polished, formal, and authoritative", "Confident, measured, and kind", "Urgent, brief, and decisive", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 4, label: "Step 4 of 4 · Constraints", question: "Any specific 'must-haves'?", type: "text", placeholder: "e.g. mention the Tuesday deadline; don't promise a discount" }
+            ],
+            analysis: [
+                { id: 1, label: "Step 1 of 5 · Decision", question: "What decision will this inform?", type: "choice", options: ["Change a core strategy or product path", "Reallocate budget or resources", "Validate a problem or 'gut feeling'", "Prepare a response for leadership", "Explore a new market opportunity", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 2, label: "Step 2 of 5 · Source", question: "What is the data source?", type: "text", placeholder: "e.g. Q3 sales spreadsheet from Salesforce" },
+                { id: 3, label: "Step 3 of 5 · Baseline", question: "Compared to what?", type: "choice", options: ["The previous period (QoQ / MoM)", "The same period last year (YoY)", "Our internal target or forecast", "A specific competitor or segment", "A theoretical ideal state", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 4, label: "Step 4 of 5 · Detail", question: "What dimensions matter most?", type: "text", placeholder: "e.g. by region and by product line" },
+                { id: 5, label: "Step 5 of 5 · Shape", question: "What output shape do you need?", type: "choice", options: ["Executive summary with 3 bullets", "Narrative for a written report", "Clean table / chart-ready summary", "Step-by-step investigation log", "Not sure — you decide", "Other (I'll specify)..."] }
+            ],
+            research: [
+                { id: 1, label: "Step 1 of 4 · Question", question: "What is the 'question behind the question'?", type: "text", placeholder: "e.g. is this a temporary trend or a structural shift?", suggestions: ["What are the scientifically backed drivers of happiness?", "What are the common traits of high-performing teams?", "How is the EV market evolving in 2024?"] },
+                { id: 2, label: "Step 2 of 4 · Context", question: "What will you do with the answer?", type: "text", placeholder: "e.g. decide whether to pivot our R&D roadmap", suggestions: ["Apply it to my personal daily routine", "Present findings to my leadership team", "Use it to write an article or report"] },
+                { id: 3, label: "Step 3 of 4 · Sources", question: "What sources should be prioritized?", type: "choice", options: ["Academic and peer-reviewed only", "Industry reports and market scans", "Reputable news and public datasets", "Internal documentation and logs", "A balance of all the above", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 4, label: "Step 4 of 4 · Depth", question: "How deep should we go?", type: "choice", options: ["One-page high-level brief", "Structured summary with citations", "Deep-dive report with nuances", "Annotated reading list", "Not sure — you decide", "Other (I'll specify)..."] }
+            ],
+            decision: [
+                { id: 1, label: "Step 1 of 4 · Choice", question: "What is the core decision?", type: "text", placeholder: "e.g. rebuild from scratch vs. refactor" },
+                { id: 2, label: "Step 2 of 4 · Criteria", question: "What criteria matter most?", type: "text", placeholder: "e.g. time to value, team morale, technical debt" },
+                { id: 3, label: "Step 3 of 4 · Stakes", question: "How reversible is this?", type: "choice", options: ["Easily reversible (Two-way door)", "Moderate cost to reverse", "Difficult to reverse (One-way door)", "Critical / Existential impact", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 4, label: "Step 4 of 4 · Audience", question: "Who else is involved?", type: "choice", options: ["Just me (Personal clarity)", "My immediate team", "Company leadership / Board", "External partners / Investors", "The entire organization", "Not sure — you decide", "Other (I'll specify)..."] }
+            ],
+            planning: [
+                { id: 1, label: "Step 1 of 4 · Goal", question: "What does 'done' look like?", type: "text", placeholder: "e.g. ship the MVP by October 1st" },
+                { id: 2, label: "Step 2 of 4 · Horizon", question: "Over what time frame?", type: "choice", options: ["Next 7 days (Sprints)", "30 days (Immediate launch)", "90 days (Quarterly roadmap)", "6 months (Strategic vision)", "1 year (Long-term path)", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 3, label: "Step 3 of 4 · Limits", question: "What are the hard constraints?", type: "text", placeholder: "e.g. team of 3, $5k budget" },
+                { id: 4, label: "Step 4 of 4 · Shape", question: "What kind of plan is this?", type: "choice", options: ["Sequential checklist of tasks", "Phased plan with milestones", "30/60/90 style onboarding", "Kanban / Priority based list", "High-level strategic doc", "Not sure — you decide", "Other (I'll specify)..."] }
+            ],
+            learning: [
+                { id: 1, label: "Step 1 of 4 · Topic", question: "What concept are we exploring?", type: "text", placeholder: "e.g. how blockchain consensus works", suggestions: ["How credit scores are calculated", "The basics of quantum computing", "How a car engine works", "Macroeconomic inflation"] },
+                { id: 2, label: "Step 2 of 4 · Level", question: "Where are you starting from?", type: "choice", options: ["Total beginner (Explain like I'm 5)", "I have a vague, surface-level idea", "I know the basics, go deeper", "I'm fluent but want a refresher", "I'm an expert, challenge me", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 3, label: "Step 3 of 4 · Purpose", question: "Why do you want to know this?", type: "choice", options: ["To make a key decision", "To explain it to someone else", "To use it in a professional project", "Just general curiosity", "To prepare for a technical interview", "Not sure — you decide", "Other (I'll specify)..."] },
+                { id: 4, label: "Step 4 of 4 · Style", question: "How do you learn best?", type: "choice", options: ["Analogies and storytelling", "First principles and math", "Step-by-step procedures", "Q&A and Socratic method", "Visual / Structured summary", "Not sure — you decide", "Other (I'll specify)..."] }
+            ]
+        };
+
+        const FAQS = [
+            { q: "Do I need to be good at AI to use Clearseer?", a: "No — that's the whole point. Clearseer is built for people who feel stuck or unsure when talking to AI. You bring the rough goal; we ask gentle questions and reveal the prompt that actually gets it." },
+            { q: "What's the difference between Clearseer and ChatGPT?", a: "ChatGPT answers prompts. Clearseer figures out what your prompt should be. We interview you in plain English, reveal the precise prompt that meets your real objective, and you apply that prompt in any LLM you already use." },
+            { q: "Are my saved prompts private?", a: "Yes. Your prompt library is yours. We don't sell your data, and you can delete or export anything at any time." },
+            { q: "Is there a simpler mode for older family members?", a: "Yes. In Settings, turn on Simplified Mode for larger type, calmer pacing, and fewer choices on screen." },
+            { q: "Can I use Clearseer for free?", a: "Yes, our starter plan is free and includes access to all domain-specific interview flows and core templates." },
+            { q: "Does Clearseer store my chat history?", a: "We only store the final revealed prompts you choose to save. We do not store your intermediate conversation data." }
+        ];
+
+        const PROOF_EXAMPLES = {
+            writing: { subject: "Subject: [Your Subject Line]", body: "This is where your writing output will appear. Based on your tone and audience, Clearseer reveals the prompt that ensures your message hits the mark exactly as intended." },
+            analysis: { subject: "Headline: [Key Finding]", body: "Clearseer reveals the prompt that forces the model to look past the surface data. Your analysis output will include the 'Why' behind the numbers, segmented by your chosen dimensions." },
+            research: { subject: "Research Brief: [Your Topic]", body: "The revealed prompt will guide the LLM to synthesize high-credibility sources into a structured brief, highlighting both consensus and counter-arguments." },
+            decision: { subject: "Decision Memo: [Your Choice]", body: "Based on your criteria and stakes, the revealed prompt produces a structured memo weighing trade-offs and providing a clear, defensible recommendation." },
+            planning: { subject: "Phased Plan: [Your Goal]", body: "Your plan will be broken down into ordered milestones and next actions, taking into account all the constraints and horizons you specified." },
+            learning: { subject: "Concept Explainer: [Your Topic]", body: "The output will be calibrated to your current knowledge level, using analogies and structures that match the way you absorb information best." }
+        };
+
+        const PERSONAS = [
+            { tag: "Founders", desc: "Turn half-formed strategy into prompts that produce real plans, decks, and updates." },
+            { tag: "Managers", desc: "Frame the email, the feedback, the analysis — without staring at the chat box." },
+            { tag: "Analysts", desc: "Stop spending half your time wrestling with prompts. We help you ask precisely." },
+            { tag: "Junior staff", desc: "See what 'good' looks like in your own work. Get better at asking, fast." },
+            { tag: "Non-technical pros", desc: "Use AI for the things you already need without learning prompt engineering." },
+            { tag: "Older adults", desc: "Big type, plain language, gentle pacing. No jargon, ever." },
+        ];
+
+        const compilePrompt = (domain, answers, fuzzyGoal, version = 1, refinements = []) => {
+            try {
+                if (!fuzzyGoal && (!answers || Object.keys(answers).length === 0)) {
+                    return "Please complete the interview to see your revealed prompt.";
+                }
+
+                const getValue = (id) => {
+                    const v = answers[id];
+                    if (v && typeof v === 'string' && v.startsWith("Other")) {
+                        return answers[id + "_other"] || "custom objective";
+                    }
+                    return v;
+                };
+
+                const goal = fuzzyGoal || getValue(1) || "your objective";
+                const check = (val, def) => val && typeof val === 'string' && !val.includes("Not sure") ? val : def;
+                let prompt = "";
+
+                if (domain === "writing") {
+                    const typeRaw = String(getValue(1) || "message").toLowerCase();
+                    const type = typeRaw.replace("send a ", "").replace("draft a ", "").replace("write a ", "");
+                    prompt = `[SYSTEM ROLE]: Act as a world-class executive communications consultant with 20+ years of experience in strategic messaging.\n\n` +
+                             `[CORE MISSION]: Your goal is to architect a highly effective ${type} regarding the following objective: "${goal}".\n\n` +
+                             `[AUDIENCE CALIBRATION]: ${check(getValue(2), "Select the most appropriate audience calibration based on the professional objective")}.\n` +
+                             `[TONAL ARCHITECTURE]: The message must be ${check(getValue(3), "professionally measured and calibrated for maximum impact")} in its approach.\n` +
+                             `[STRATEGIC CONTEXT]: Ensure the narrative is laser-focused, eliminates cognitive load for the reader, and directly bridges the current state to the desired outcome.\n` +
+                             `[OPERATIONAL CONSTRAINTS]: ${getValue(4) || "No specific constraints specified; prioritize clarity and brevity"}.\n\n` +
+                             `[FINAL OUTPUT SPECIFICATION]: Please provide a single, sophisticated message that includes a high-impact subject line and a clear, actionable call to response.`;
+                } else if (domain === "analysis") {
+                    prompt = `[SYSTEM ROLE]: Act as a Lead Strategic Analyst. Your task is to perform a robust, high-fidelity investigation into: "${goal}".\n\n` +
+                             `[DECISION ARCHITECTURE]: This analysis is critical as it will inform a pivotal decision regarding ${check(getValue(1), "the organization's most pressing strategic direction")}.\n` +
+                             `[DATA ECOSYSTEM]: Synthesize and interpret data extracted from ${getValue(2) || "the specified systems and sources"}.\n` +
+                             `[ANALYTICAL FRAMEWORK]: Benchmarking against ${check(getValue(3), "the most relevant historical targets or industry standards")}. You are required to segment all findings by ${getValue(4) || "relevant key performance dimensions"}.\n\n` +
+                             `[REQUIRED OUTPUT]: ${check(getValue(5), "Deliver a comprehensive executive brief. Include key drivers, variance explanations, and a clear 'So What?' for leadership.")}`;
+                } else if (domain === "research") {
+                    prompt = `[SYSTEM ROLE]: Act as a Principal Research Lead. Your objective is to conduct a meticulous investigation into: "${goal}".\n\n` +
+                             `[THE CORE INQUIRY]: Focus the research lens on ${getValue(1) || "the underlying fundamental question and its implications"}.\n` +
+                             `[STRATEGIC UTILITY]: These findings will serve as the primary evidence base to ${getValue(2) || "guide high-stakes decision making"}.\n` +
+                             `[EVIDENCE PROTOCOL]: Prioritize ${check(getValue(3), "the most authoritative, high-credibility sources and validated datasets available")}.\n\n` +
+                             `[SYNTHESIS FORMAT]: ${check(getValue(4), "A multi-dimensional research brief that highlights the current consensus and evidence landscape.")}`;
+                } else if (domain === "decision") {
+                    prompt = `[SYSTEM ROLE]: Act as a Senior Strategic Advisor. Your mission is to provide an objective, high-stakes evaluation of the following choice: "${goal}".\n\n` +
+                             `[ALTERNATIVES ASSESSMENT]: ${getValue(1) || "Rigorously analyze the primary paths and potential opportunity costs"}.\n` +
+                             `[SUCCESS CRITERIA]: Evaluate all options against ${getValue(2) || "the critical success factors and long-term goals"}.\n` +
+                             `[RISK PROFILE]: This decision is considered ${check(getValue(3), "a strategic move requiring careful evaluation")}. Assess the reversibility and long-term impact.\n` +
+                             `[STAKEHOLDER LANDSCAPE]: This memo is specifically tailored for ${check(getValue(4), "the primary decision-makers and key stakeholders")}.\n\n` +
+                             `[OUTPUT SPECIFICATION]: Deliver a formal Decision Memo. Include trade-offs, risk assessment, and a data-backed recommendation.`;
+                } else if (domain === "planning") {
+                    prompt = `[SYSTEM ROLE]: Act as a Master Project Architect. Your task is to develop a comprehensive, phased execution roadmap for: "${goal}".\n\n` +
+                             `[SUCCESS STATE DEFINITION]: The project is deemed successful when we have achieved ${getValue(1) || "the stated objective in its entirety"}.\n` +
+                             `[PLANNING HORIZON]: The roadmap must explicitly cover ${check(getValue(2), "the optimal time duration for this type of strategic initiative")}.\n` +
+                             `[RESOURCE & OPERATIONAL LIMITS]: Proactively manage and plan around these constraints: ${getValue(3) || "none specified; assume standard resource availability"}.\n\n` +
+                             `[ROADMAP SPECIFICATION]: ${check(getValue(4), "Produce an ordered, multi-phased plan with clear ownership milestones and critical path dependencies.")}`;
+                } else if (domain === "learning") {
+                    prompt = `[SYSTEM ROLE]: Act as an Elite Pedagogical Specialist. Your mission is to provide an exhaustive, first-principles explanation of the following concept: "${goal}".\n\n` +
+                             `[MECHANICAL FOCUS]: Specifically, deconstruct and explain ${getValue(1) || "the core underlying mechanisms and their relationships"}.\n` +
+                             `[LEARNER CALIBRATION]: Tailor the complexity for a student who ${check(getValue(2), "needs a clear, comprehensive foundation in the subject")}.\n` +
+                             `[KNOWLEDGE APPLICATION]: The goal is to enable the user to ${check(getValue(3), "immediately apply this concept to meaningful tasks or decisions")}.\n\n` +
+                             `[INSTRUCTIONAL FRAMEWORK]: Employ ${check(getValue(4), "sophisticated analogies and structured mental models")} to ensure deep retention.`;
+                } else {
+                    prompt = `Expert prompt for: ${goal}`;
+                }
+
+                if (refinements && refinements.length > 0) {
+                    const insts = refinements.map(r => {
+                        if (["Blog", "Essay"].includes(r)) return `• [STRUCTURE]: Format the output as a professionally structured ${r.toLowerCase()}.\n`;
+                        if (r === "Bullet points") return "• [FORMAT]: Provide all findings as a clean, concise, and hierarchy-based list of bullet points.\n";
+                        if (r === "Paragraphs") return "• [FORMAT]: Present the output in well-structured paragraph format with clear transitions and complete sentences.\n";
+                        if (r === "Headers and sections") return "• [ORGANIZATION]: Utilize clear, descriptive, and hierarchical headers for every section of the document.\n";
+                        if (r === "No hallucinations") return "• [RIGOR]: Eliminate all speculative or unverified information. If data is unknown, explicitly state the limitation.\n";
+                        if (r === "No exaggerations") return "• [TONE]: Maintain a strictly objective and measured tone. Eliminate hyperbolic language and inflated claims.\n";
+                        if (r === "Be accurate" || r === "Be factual") return "• [GROUNDING]: Prioritize empirical accuracy and verified facts over creative interpolation.\n";
+                        return `• [REFINEMENT]: ${r}\n`;
+                    });
+                    prompt += `\n\n[SUPPLEMENTARY REFINEMENT GUIDELINES]\n${insts.join("")}Please integrate these structural and tonal adjustments while maintaining the original expert persona and strategic objective. Ensure no loss of depth.`;
+                }
+
+                if (version > 1) {
+                    prompt = `[STRATEGIC REVISION v${version}]\n` + prompt;
+                }
+
+                return prompt;
+            } catch (e) {
+                return "Prompt refined. Please check your interview inputs.";
+            }
+        };
+
+        // --- ATOMIC COMPONENTS ---
+        const Button = ({ variant = "primary", size = "md", className = "", children, icon, iconRight, type = "button", ...props }) => {
+            const base = "tap-target inline-flex items-center justify-center gap-2 font-medium text-center transition-all duration-200 rounded-full disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer whitespace-normal max-w-full break-words";
+            const variants = { 
+                primary: "bg-stone-900 text-stone-50 hover:bg-stone-800 active:bg-black shadow-sm", 
+                secondary: "bg-white text-stone-900 border border-stone-200 hover:border-stone-300 hover:bg-stone-50", 
+                ghost: "bg-transparent text-stone-700 hover:bg-stone-100", 
+                accent: "bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm" 
+            };
+            const sizes = { sm: "px-3 py-1.5 text-sm", md: "px-4 sm:px-5 py-2.5 text-sm", lg: "px-5 sm:px-7 py-3 sm:py-3.5 text-base" };
+            return <button type={type} className={`${base} ${variants[variant]} ${sizes[size]} ${className}`} {...props}>{icon && <Icon name={icon} className="w-4 h-4" />}{children}{iconRight && <Icon name={iconRight} className="w-4 h-4" />}</button>;
+        };
+
+        const Toast = ({ message, visible }) => (
+            <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 transition-all duration-500 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}>
+                <Icon name="check-circle-2" className="w-4 h-4 text-emerald-400" />
+                <span className="text-sm font-medium">{message}</span>
+            </div>
+        );
+
+        const Card = ({ children, className = "", onClick, as: As = "div", ...props }) => <As onClick={onClick} className={`bg-white border border-stone-200 rounded-2xl overflow-hidden ${className}`} {...props}>{children}</As>;
+        const Label = ({ children, className = "" }) => <span className={`text-[11px] uppercase tracking-[0.18em] font-medium text-stone-500 ${className}`}>{children}</span>;
+        const SerifTitle = ({ children, className = "", as: As = "h2" }) => <As className={`font-serif tracking-tight text-stone-900 ${className}`}>{children}</As>;
+        const Hairline = ({ className = "" }) => <div className={`h-px bg-stone-200 ${className}`} />;
+        const Brandmark = ({ size = "md" }) => <div className="flex items-center gap-2"><div className={`${size === "md" ? "w-8 h-8" : "w-10 h-10"} rounded-lg bg-stone-900 flex items-center justify-center`}><Icon name="sparkles" className="w-4 h-4 text-amber-200" /></div><span className={`font-serif ${size === "md" ? "text-2xl" : "text-3xl"} tracking-tight text-stone-900`}>Clearseer</span></div>;
+        const Chip = ({ children, active = false, onClick, icon, className = "" }) => <button type="button" onClick={onClick} className={`tap-target inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full border text-sm text-center transition-colors ${active ? "bg-stone-900 text-white border-stone-900" : "bg-white text-stone-700 border-stone-200 hover:border-stone-300 hover:bg-stone-50"} ${className}`}>{icon && <Icon name={icon} className="w-3.5 h-3.5" />}{children}</button>;
+
+        // --- SHARED COMPONENTS ---
+        const FAQItem = ({ q, a }) => {
+            const [open, setOpen] = useState(false);
+            return (
+                <div className="py-5 border-b border-stone-200 last:border-0">
+                    <button onClick={() => setOpen(!open)} className="w-full flex items-start justify-between text-left group">
+                        <span className="font-serif text-lg text-stone-900 group-hover:text-emerald-800 transition-colors">{q}</span>
+                        <Icon name="chevron-down" className={`w-5 h-5 text-stone-400 mt-1 transition-transform ${open ? "rotate-180" : ""}`} />
+                    </button>
+                    {open && <p className="mt-3 text-stone-600 leading-relaxed animate-in fade-in">{a}</p>}
+                </div>
+            );
+        };
+
+        const PromptCard = ({ prompt, onClick }) => {
+            const d = getDomain(prompt.domain);
+            return (
+                <Card onClick={onClick} as="button" className="p-5 cursor-pointer hover:border-stone-400 transition-colors group text-left">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <Icon name={d.icon} className="w-4 h-4 text-emerald-700" />
+                            <Label>{d.title}</Label>
+                        </div>
+                        <span className="text-[10px] text-stone-400 uppercase tracking-wider">{prompt.updated}</span>
+                    </div>
+                    <h4 className="mt-4 font-serif text-lg text-stone-900 group-hover:text-emerald-800 transition-colors">{prompt.title}</h4>
+                    <p className="mt-1 text-sm text-stone-500 line-clamp-1 italic">"{prompt.objective}"</p>
+                </Card>
+            );
+        };
+
+        const TemplateCard = ({ template, onClick }) => {
+            const d = getDomain(template.domain);
+            return (
+                <Card onClick={onClick} as="button" className="p-5 cursor-pointer hover:border-stone-400 transition-colors group text-left">
+                    <div className="flex items-center justify-between">
+                        <Icon name={d.icon} className="w-5 h-5 text-emerald-700" />
+                        <Label>{d.title}</Label>
+                    </div>
+                    <h4 className="mt-4 font-serif text-lg text-stone-900 group-hover:text-emerald-800 transition-colors">{template.title}</h4>
+                    <p className="mt-1 text-sm text-stone-500">{template.blurb}</p>
+                </Card>
+            );
+        };
+
+
+
+        const MobileFlyout = ({ currentScreen, onNavigate, isGuest, user, simplified, open, onClose, onLogout }) => {
+            const allItems = [
+                { id: "dashboard", label: "Home", icon: "home", hint: "Return to your workspace", group: "main" },
+                { id: "newsession", label: "New session", icon: "plus", hint: "Start a fresh prompt", group: "main" },
+                { id: "library", label: "My prompts", icon: "library", hint: "Saved prompt library", group: "main" },
+                { id: "templates", label: "Templates", icon: "book-open", hint: "Use guided examples", group: "main" },
+                { id: "settings", label: "Settings", icon: "settings", hint: "Preferences", group: "support" },
+                { id: "help", label: "Help", icon: "help-circle", hint: "Guidance", group: "support" }
+            ].filter(item => (!simplified || ["dashboard", "newsession", "settings", "help"].includes(item.id)) && (!isGuest || item.id !== "library"));
+
+            const primaryItems = allItems.filter(item => item.group === "main");
+            const supportItems = allItems.filter(item => item.group === "support");
+
+            const go = (id) => {
+                onNavigate(id);
+                onClose();
+            };
+
+            const isActive = (id) => currentScreen === id || (id === "newsession" && ["guided", "summary", "output"].includes(currentScreen));
+
+            const NavTile = ({ item, wide = false }) => {
+                const active = isActive(item.id);
+                return (
+                    <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => go(item.id)}
+                        className={`cs-nav-tile tap-target group rounded-[1.35rem] border text-left transition-all duration-200 ${wide ? "min-h-[4.45rem] px-4 py-3.5" : "min-h-[5.7rem] p-3.5"} ${active ? "bg-stone-900 text-white border-stone-900 shadow-xl shadow-stone-900/15" : "bg-white/90 text-stone-800 border-stone-200 hover:border-emerald-200 hover:bg-emerald-50/40 active:scale-[0.99]"}`}
+                    >
+                        <div className={`cs-nav-tile-inner ${wide ? "flex items-center gap-3" : "flex flex-col justify-between h-full gap-3"}`}>
+                            <span className={`cs-nav-icon w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${active ? "bg-white/12" : "bg-stone-100 group-hover:bg-white"}`}>
+                                <Icon name={item.icon} className={`w-5 h-5 ${active ? "text-white" : "text-emerald-700"}`} />
+                            </span>
+                            <span className="cs-nav-copy min-w-0 block">
+                                <span className={`block font-semibold tracking-tight ${wide ? "text-sm" : "text-[0.95rem]"}`}>{item.label}</span>
+                                <span className={`cs-hint block mt-1 text-[11px] leading-snug ${active ? "text-stone-300" : "text-stone-500"}`}>{item.hint}</span>
+                            </span>
+                        </div>
+                    </button>
+                );
+            };
+
+            return (
+                <>
+                    <div
+                        className={`md:hidden fixed inset-0 z-40 bg-stone-950/35 backdrop-blur-[3px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+                        onClick={onClose}
+                        aria-hidden="true"
+                    />
+                    <aside
+                        className={`md:hidden fixed top-0 right-0 bottom-0 z-50 w-[94vw] max-w-[430px] bg-stone-50 border-l border-stone-200 shadow-2xl shadow-stone-950/25 transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cs-mobile-drawer flex flex-col rounded-l-[1.6rem] overflow-hidden ${open ? "translate-x-0" : "translate-x-full"}`}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Clearseer mobile menu"
+                    >
+                        <div className="px-5 pt-5 pb-4 border-b border-stone-200 bg-white/95 backdrop-blur-md">
+                            <div className="flex items-center justify-between gap-3">
+                                <button type="button" onClick={() => go("dashboard")} className="flex items-center gap-3 min-w-0 text-left">
+                                    <div className="w-11 h-11 rounded-2xl bg-stone-900 flex items-center justify-center shrink-0 shadow-sm">
+                                        <Icon name="sparkles" className="w-4.5 h-4.5 text-amber-200" />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <div className="cs-mobile-brand-title font-serif text-[1.7rem] leading-none text-stone-900 truncate">Clearseer</div>
+                                        <div className="cs-mobile-brand-subtitle text-[10px] uppercase tracking-[0.16em] text-stone-400 mt-1 truncate">The right way to ask</div>
+                                    </div>
+                                </button>
+                                <button type="button" onClick={onClose} className="tap-target w-11 h-11 rounded-2xl bg-stone-100 hover:bg-stone-200 active:scale-95 flex items-center justify-center text-stone-700 shrink-0 transition" aria-label="Close menu">
+                                    <Icon name="x" className="w-5 h-5" />
+                                </button>
+                            </div>
+                        </div>
+
+                        <nav className="flex-1 overflow-y-auto custom-scrollbar px-5 py-5 space-y-5">
+                            <section>
+                                <div className="flex items-center justify-between mb-3 px-0.5">
+                                    <Label>Navigation</Label>
+                                    <span className="text-[10px] text-stone-400 uppercase tracking-[0.14em]">{isGuest ? "Guest" : "Account"}</span>
+                                </div>
+                                <div className="grid cs-mobile-nav-grid grid-cols-2 gap-3">
+                                    {primaryItems.map((item, index) => {
+                                        const shouldSpan = primaryItems.length % 2 === 1 && index === primaryItems.length - 1;
+                                        return <div key={item.id} className={shouldSpan ? "col-span-2" : ""}><NavTile item={item} wide={shouldSpan} /></div>;
+                                    })}
+                                </div>
+                            </section>
+
+                            {supportItems.length > 0 && (
+                                <section className="pt-1">
+                                    <Label className="mb-3 block px-0.5">Support</Label>
+                                    <div className="grid cs-mobile-nav-grid grid-cols-2 gap-3">
+                                        {supportItems.map(item => <NavTile key={item.id} item={item} />)}
+                                    </div>
+                                </section>
+                            )}
+                        </nav>
+
+                        <div className="p-5 border-t border-stone-200 bg-white/95 space-y-4">
+                            <div className="rounded-[1.35rem] bg-stone-50 border border-stone-200 p-3.5 flex items-center gap-3">
+                                <div className="w-11 h-11 rounded-2xl bg-stone-900 text-white flex items-center justify-center text-sm font-semibold shrink-0 shadow-sm">{((user && user.name) || "U")[0]}</div>
+                                <div className="min-w-0 flex-1">
+                                    <div className="text-sm font-semibold text-stone-900 truncate">{user?.name || "Guest User"}</div>
+                                    <div className="text-xs text-stone-500 mt-0.5">{isGuest ? "Guest Access" : "Free Plan"}</div>
+                                </div>
+                                <span className="hidden min-[390px]:inline-flex text-[10px] uppercase tracking-[0.12em] text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full px-2.5 py-1">Active</span>
+                            </div>
+                            {isGuest ? (
+                                <Button className="w-full min-h-[3.15rem] rounded-2xl" variant="accent" icon="user-plus" onClick={() => go("onboarding")}>Create free account</Button>
+                            ) : (
+                                <Button className="w-full min-h-[3.15rem] rounded-2xl" variant="secondary" icon="log-out" onClick={() => { onClose(); onLogout(); }}>Sign out</Button>
+                            )}
+                        </div>
+                    </aside>
+                </>
+            );
+        };
+
+        const Sidebar = ({ currentScreen, onNavigate, collapsed, onToggle, isGuest, user, simplified, onLogout }) => (
+            <aside className={`bg-stone-50 border-r border-stone-200 shadow-[4px_0_24px_rgba(0,0,0,0.02)] transition-sidebar hidden md:flex flex-col p-6 h-screen ${collapsed ? "w-20" : "w-64"} z-30 relative`}>
+                <div className={`flex ${collapsed ? "flex-col gap-6" : "justify-between"} items-center mb-10`}>
+                    <button onClick={() => onNavigate(isGuest ? "landing" : "dashboard")} className="flex items-center gap-2 group">
+                        <div className="w-8 h-8 rounded-lg bg-stone-900 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <Icon name="sparkles" className="w-4 h-4 text-amber-200" />
+                        </div>
+                        {!collapsed && <span className="font-serif text-xl tracking-tight text-stone-900">Clearseer</span>}
+                    </button>
+                    <button onClick={onToggle} className="text-stone-400 hover:text-stone-700 p-1 rounded-md hover:bg-stone-200/50 transition-colors">
+                        <Icon name={collapsed ? "panel-left-open" : "panel-left-close"} className="w-5 h-5" />
+                    </button>
+                </div>
+                <nav className="flex-1 space-y-1 overflow-y-auto custom-scrollbar pr-2">
+                    {[ {id:"dashboard", l:"Home", i:"home"}, {id:"newsession", l:"New session", i:"plus"}, {id:"library", l:"My prompts", i:"library"}, {id:"templates", l:"Templates", i:"book-open"} ]
+                    .filter(n => (!simplified || (n.id !== "templates" && n.id !== "library")) && (!isGuest || n.id !== "library"))
+                    .map(n => (
+                        <button type="button" key={n.id} onClick={() => onNavigate(n.id)} className={`w-full flex items-center ${collapsed ? "justify-center px-0" : "gap-3 px-3"} py-3 rounded-xl text-sm transition-all ${currentScreen === n.id ? "bg-white shadow-md border border-stone-200 text-stone-900" : "text-stone-600 hover:bg-white/50 hover:text-stone-900"}`}>
+                            <Icon name={n.i} className={`${collapsed ? "w-5 h-5" : "w-4 h-4"} shrink-0`} /> {!collapsed && <span className="font-medium">{n.l}</span>}
+                        </button>
+                    ))}
+                </nav>
+                <div className="pt-6 border-t border-stone-200 mt-auto space-y-1">
+                    {[ {id:"settings", l:"Settings", i:"settings"}, {id:"help", l:"Help", i:"help-circle"} ].map(n => (
+                        <button type="button" key={n.id} onClick={() => onNavigate(n.id)} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm ${currentScreen === n.id ? "bg-white border border-stone-200 text-stone-900" : "text-stone-600 hover:bg-white/50"}`}>
+                            <Icon name={n.i} className="w-4 h-4 shrink-0" /> {!collapsed && <span>{n.l}</span>}
+                        </button>
+                    ))}
+                    <button type="button" onClick={() => onLogout()} className="w-full flex items-center gap-3 px-4 py-3 mt-4 text-stone-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all group">
+                        <Icon name="log-out" className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+                        {!collapsed && <span className="text-sm font-medium">Sign out</span>}
+                    </button>
+                    <button type="button" onClick={() => onNavigate("settings")} className="w-full flex items-center gap-3 px-2 py-3 mt-2 border-t border-stone-100 pt-4">
+                        <div className="w-8 h-8 rounded-full bg-stone-900 text-white flex items-center justify-center text-xs font-medium shrink-0">{(user.name || "U")[0]}</div>
+                        {!collapsed && <div className="text-left min-w-0"><div className="text-sm font-medium text-stone-900 truncate">{user.name}</div><div className="text-xs text-stone-500">{isGuest ? "Guest Access" : "Free Plan"}</div></div>}
+                    </button>
+                </div>
+            </aside>
+        );
+
+        // --- SCREENS ---
+        const LandingScreen = ({ onNav }) => (
+            <div className="bg-stone-50 min-h-screen">
+                <header className="px-6 lg:px-12 h-20 flex items-center justify-between absolute top-0 w-full z-10"><Brandmark /><div className="flex gap-2"><Button variant="ghost" onClick={() => onNav("signin")}>Sign in</Button><Button onClick={() => onNav("onboarding")}>Get started</Button></div></header>
+                <section className="pt-32 pb-20 px-6 lg:px-12 max-w-7xl mx-auto reveal-gradient">
+                    <div className="grid lg:grid-cols-12 gap-12 items-center">
+                        <div className="lg:col-span-7"><Label className="mb-6 block">An AI clarity companion</Label><SerifTitle as="h1" className="text-6xl md:text-8xl leading-[1.05]">You know what you want. <br/><em className="text-emerald-800 italic">We'll find the question that gets it.</em></SerifTitle><p className="mt-8 text-xl text-stone-600 max-w-xl">Clearseer interviews you in plain English, then reveals the precise prompt that meets your real objective. One careful conversation — the right question is yours.</p><div className="mt-12 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"><Button size="lg" iconRight="arrow-right" onClick={() => onNav("onboarding")}>Start your first session</Button><Button variant="secondary" size="lg" onClick={() => onNav("guest")}>Try as guest</Button></div></div>
+                        <div className="lg:col-span-5 hidden lg:block"><Card className="p-8 shadow-2xl shadow-stone-900/5 border-emerald-100"><Label>Your fuzzy goal</Label><p className="mt-2 text-stone-700 italic font-serif text-lg leading-relaxed">"ugh need to email landlord about staying another year, also rent shouldn't go up, but i don't want to sound desperate"</p><Hairline className="my-6" /><Label className="text-emerald-800">The prompt we reveal</Label><p className="mt-2 text-sm text-stone-700 font-mono leading-relaxed">You are an experienced tenant writing a polite, confident email to a landlord. Goal: request a 12-month lease renewal at the current rent. Tone: warm, direct, not pleading...</p></Card></div>
+                    </div>
+                </section>
+                <section className="py-24 border-t bg-white"><div className="max-w-7xl mx-auto px-6 lg:px-12"><div className="max-w-2xl"><Label>How it works</Label><SerifTitle className="mt-4 text-4xl">Four calm steps. The prompt is yours.</SerifTitle></div><div className="mt-16 grid md:grid-cols-4 gap-12 text-sm">{[ {n:"01", t:"Bring the fuzzy goal", d:"Type it however it comes. We don't grade your grammar."}, {n:"02", t:"Answer calm questions", d:"Skip anything if you're not sure."}, {n:"03", t:"We reveal the prompt", d:"The exact question that gets what you actually want."}, {n:"04", t:"Apply it, save it", d:"Paste into ChatGPT, Claude, or any LLM."} ].map(s => <div key={s.n}><div className="text-2xl text-emerald-800 font-serif mb-4">{s.n}</div><h3 className="font-serif text-lg text-stone-900 mb-2">{s.t}</h3><p className="text-stone-600">{s.d}</p></div>)}</div></div></section>
+                <section className="py-24 bg-stone-100/60 border-y border-stone-200"><div className="max-w-7xl mx-auto px-6 lg:px-12"><Label>Who it's for</Label><div className="mt-10 grid md:grid-cols-3 gap-6">{PERSONAS.map(p => <Card key={p.tag} className="p-6"><Label>{p.tag}</Label><p className="mt-3 text-stone-700 leading-relaxed">{p.desc}</p></Card>)}</div></div></section>
+                <section className="py-24"><div className="max-w-3xl mx-auto px-6 lg:px-12"><Label>Frequently asked</Label><SerifTitle className="mt-4 text-4xl">Common questions</SerifTitle><div className="mt-10">{FAQS.map((f, i) => <FAQItem key={i} q={f.q} a={f.a} />)}</div></div></section>
+                <footer className="py-12 border-t border-stone-200 text-center text-xs text-stone-400">© 2026 Ryan Elcock. All Rights Reserved · Clearseer — The right way to ask. Revealed.</footer>
+            </div>
+        );
+
+        const OnboardingScreen = ({ onComplete, onNav }) => {
+            const [step, setStep] = useState(1);
+            const [data, setData] = useState({ name: "", role: "", domains: [] });
+            return (
+                <div className="min-h-screen bg-stone-50 flex items-center justify-center p-6">
+                    <div className="w-full max-w-lg">
+                        <div className="flex gap-2 mb-8">{[1,2,3].map(s => <div key={s} className={`h-1 flex-1 rounded-full ${s <= step ? "bg-stone-900" : "bg-stone-200"}`} />)}</div>
+                        {step === 1 && (<div><Label>Step 1 of 3</Label><SerifTitle className="mt-2 text-4xl">What should we call you?</SerifTitle><input className="mt-8 w-full p-4 border rounded-full text-lg outline-none focus:ring-2 focus:ring-stone-900/10" placeholder="Alex" value={data.name} onChange={e => setData({...data, name: e.target.value})} /><div className="mt-8 space-y-4"><Button className="w-full" size="lg" disabled={data.name.length < 2} onClick={() => setStep(2)}>Continue</Button><button type="button" className="w-full text-sm text-stone-400 underline" onClick={() => onNav("guest")}>Or continue as guest</button></div></div>)}
+                        {step === 2 && (<div><Label>Step 2 of 3</Label><SerifTitle className="mt-2 text-4xl">Which sounds most like you?</SerifTitle><div className="mt-8 grid grid-cols-2 gap-3">{["Founder", "Manager", "Analyst", "Personal"].map(r => <button type="button" key={r} onClick={() => setData({...data, role: r})} className={`p-4 border rounded-2xl text-left transition-all ${data.role === r ? "border-emerald-700 bg-emerald-50" : "bg-white"}`}>{r}</button>)}</div><div className="mt-8 flex justify-between gap-3 mobile-stack"><Button variant="secondary" icon="arrow-left" onClick={() => setStep(1)}>Back</Button><Button disabled={!data.role} onClick={() => setStep(3)}>Continue</Button></div></div>)}
+                        {step === 3 && (<div><Label>Step 3 of 3</Label><SerifTitle className="mt-2 text-4xl">What do you do most?</SerifTitle><div className="mt-8 grid grid-cols-2 gap-3">{DOMAINS.map(d => <button type="button" key={d.id} onClick={() => setData({...data, domains: data.domains.includes(d.id) ? data.domains.filter(i => i!==d.id) : [...data.domains, d.id]})} className={`p-4 border rounded-2xl text-left text-sm ${data.domains.includes(d.id) ? "border-emerald-700 bg-emerald-50" : "bg-white"}`}>{d.title}</button>)}</div><div className="mt-8 flex justify-between gap-3 mobile-stack"><Button variant="secondary" icon="arrow-left" onClick={() => setStep(2)}>Back</Button><Button disabled={data.domains.length === 0} onClick={() => onComplete(data)}>Enter Clearseer</Button></div></div>)}
+                    </div>
+                </div>
+            );
+        };
+
+        const DashboardScreen = ({ user, onNav, onPickDomain, isGuest, savedPrompts, setFuzzyGoal }) => {
+            const [query, setQuery] = useState("");
+            return (
+                <div className="cs-screen px-8 py-12 max-w-6xl mx-auto">
+                    <Label>{isGuest ? "Trying Clearseer" : "Tuesday morning"}</Label>
+                    <SerifTitle className="mt-3 text-5xl">{isGuest ? "Welcome." : `Hello, ${user.name}.`}<br/><span className="text-stone-500">What are you trying to figure out?</span></SerifTitle>
+                    <Card className="mt-10 p-3 shadow-sm border-stone-200 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 sm:px-6">
+                        <Icon name="message-square-more" className="w-5 h-5 text-stone-400" />
+                        <input className="w-full sm:flex-1 py-2 outline-none text-base sm:text-lg" placeholder="Describe what you need..." value={query} onChange={e => { setQuery(e.target.value); setFuzzyGoal(e.target.value); }} />
+                        <Button variant="accent" disabled={!query.trim()} onClick={() => onNav("newsession")}>Start</Button>
+                    </Card>
+                    <div className="mt-16">
+                        <Label>Pick a kind of thinking</Label>
+                        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {DOMAINS.map(d => (
+                                <Card key={d.id} className="p-8 cursor-pointer hover:border-emerald-400 hover:shadow-xl hover:shadow-emerald-900/5 transition-all group relative overflow-hidden" onClick={() => { onPickDomain(d.id); onNav("newsession"); }}>
+                                    <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <Icon name="arrow-up-right" className="w-4 h-4 text-emerald-400" />
+                                    </div>
+                                    <div className="w-12 h-12 rounded-2xl bg-stone-50 flex items-center justify-center group-hover:bg-emerald-50 transition-colors">
+                                        <Icon name={d.icon} className="w-6 h-6 text-stone-600 group-hover:text-emerald-700 transition-colors" />
+                                    </div>
+                                    <h3 className="mt-6 font-serif text-2xl text-stone-900">{d.title}</h3>
+                                    <p className="text-sm text-stone-500 mt-2 leading-relaxed">{d.blurb}</p>
+                                </Card>
+                            ))}
+                        </div>
+                    </div>
+                    {!isGuest && (
+                        <div className="mt-16">
+                            <div className="flex items-end justify-between"><Label>Recent prompts</Label><button type="button" className="text-xs text-stone-500 underline" onClick={() => onNav("library")}>View all</button></div>
+                            <div className="mt-6 grid md:grid-cols-2 gap-4">
+                                {savedPrompts.slice(0, 4).map(p => <PromptCard key={p.id} prompt={p} onClick={() => onNav("output")} />)}
+                                {savedPrompts.length === 0 && <p className="text-stone-400 italic text-sm">Your recently revealed prompts will appear here.</p>}
+                            </div>
+                        </div>
+                    )}
+                    <div className="mt-16"><div className="flex items-end justify-between"><Label>Templates</Label><button type="button" className="text-xs text-stone-500 underline" onClick={() => onNav("templates")}>View all</button></div><div className="mt-6 grid md:grid-cols-3 gap-4">{TEMPLATES.slice(0,3).map(t => <TemplateCard key={t.id} template={t} onClick={() => { onPickDomain(t.domain); onNav("newsession"); }} />)}</div></div>
+                </div>
+            );
+        };
+
+        const GuidedFlowScreen = ({ domain, onNav, answers, setAnswers, fuzzyGoal, setDomain, showRight, setShowRight }) => {
+            const qs = QUESTIONS[domain] || QUESTIONS.writing;
+            const [idx, setIdx] = useState(0);
+
+            useEffect(() => {
+                setIdx(prev => Math.min(Math.max(prev, 0), Math.max(qs.length - 1, 0)));
+            }, [domain, qs.length]);
+
+            const safeIdx = Math.min(Math.max(idx, 0), Math.max(qs.length - 1, 0));
+            const q = qs[safeIdx] || qs[0];
+            const d = getDomain(domain);
+
+            if (!q) {
+                return (
+                    <div className="p-12 max-w-3xl mx-auto">
+                        <SerifTitle className="text-4xl">We need to restart this interview.</SerifTitle>
+                        <p className="mt-4 text-stone-500">The selected category did not load its questions correctly.</p>
+                        <Button className="mt-8" onClick={() => onNav("newsession")}>Start again</Button>
+                    </div>
+                );
+            }
+
+            const currentAnswer = answers[q.id];
+            const isOtherAnswer = typeof currentAnswer === "string" && currentAnswer.startsWith("Other");
+            const customAnswer = answers[q.id + "_other"] || "";
+            const hasAnswer = q.type === "choice"
+                ? !!currentAnswer && (!isOtherAnswer || customAnswer.trim().length > 0)
+                : typeof currentAnswer === "string" && currentAnswer.trim().length > 0;
+
+            const setChoice = (value) => {
+                setAnswers(prev => {
+                    const next = { ...prev, [q.id]: value };
+                    if (typeof value === "string" && !value.startsWith("Other")) {
+                        delete next[q.id + "_other"];
+                    }
+                    return next;
+                });
+            };
+
+            const setCustomChoice = () => {
+                setAnswers(prev => ({ ...prev, [q.id]: "Other (I'll specify)...", [q.id + "_other"]: prev[q.id + "_other"] || "" }));
+            };
+
+            const setTextAnswer = (value) => {
+                setAnswers(prev => ({ ...prev, [q.id]: value }));
+            };
+
+            const goNext = () => {
+                if (safeIdx < qs.length - 1) setIdx(safeIdx + 1);
+                else onNav("summary");
+            };
+
+            const goBackStep = () => {
+                if (safeIdx === 0) onNav("newsession");
+                else setIdx(safeIdx - 1);
+            };
+
+            const handleSoftSkip = () => {
+                if (q.type === "text") {
+                    setTextAnswer("Not sure — you decide");
+                }
+                goNext();
+            };
+
+            const softSkipLabel = q.type === "text" ? "Not sure" : "Skip step";
+            const softSkipIcon = q.type === "text" ? "help-circle" : "skip-forward";
+
+            return (
+                <div className="cs-screen px-4 sm:px-6 lg:px-8 py-6 sm:py-10 max-w-[1600px] mx-auto grid lg:grid-cols-12 gap-6 lg:gap-12 min-h-full transition-all duration-500">
+                    <div className={`${showRight ? "lg:col-span-8 px-0 lg:px-4" : "lg:col-span-12 px-0 lg:px-12"} flex flex-col min-h-full transition-all duration-500`}>
+                        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+                            <div className="cs-domain-grid">
+                                {DOMAINS.map(dm => (
+                                    <button type="button" key={dm.id} onClick={() => { setDomain(dm.id); setAnswers({}); setIdx(0); }} className={`cs-domain-tile border transition-all ${domain === dm.id ? "bg-emerald-50 border-emerald-300 text-emerald-900 ring-2 ring-emerald-700/10 shadow-sm" : "bg-white border-stone-200 text-stone-500 hover:border-stone-300 hover:bg-stone-50"}`}>
+                                        <Icon name={dm.icon} className={`w-4 h-4 ${domain === dm.id ? "text-emerald-700" : "text-stone-400"}`} />
+                                        <span className="cs-domain-label font-medium">{dm.title}</span>
+                                    </button>
+                                ))}
+                            </div>
+                            <Button variant="secondary" size="sm" icon={showRight ? "panel-right-close" : "panel-right-open"} onClick={() => setShowRight(!showRight)} className="hidden lg:flex shadow-sm bg-white border-stone-200">
+                                {showRight ? "Hide Details" : "Show Details"}
+                            </Button>
+                        </div>
+                        <div className="flex gap-2 mb-8">{qs.map((_, i) => <div key={i} className={`h-1 flex-1 rounded-full ${i <= safeIdx ? "bg-stone-900" : "bg-stone-200"}`} />)}</div>
+                        <Label className="transition-all">{q.label}</Label>
+                        <SerifTitle className={`mt-3 transition-all duration-500 ${showRight ? "text-4xl" : "text-5xl"}`}>{q.question}</SerifTitle>
+                        <div className={`mt-12 flex-1 space-y-3 transition-all duration-500 ${showRight ? "max-w-2xl" : "max-w-4xl"}`}>
+                            {q.type === "choice" ? (
+                                <div className="space-y-4">
+                                    <div className="cs-choice-grid grid sm:grid-cols-2 gap-4">
+                                        {q.options.filter(o => !String(o).startsWith("Other")).map(o => (
+                                            <button type="button" key={o} onClick={() => { setChoice(o); if (o.includes("Not sure")) goNext(); }} className={`cs-choice-card w-full text-left p-6 border-2 rounded-2xl transition-all flex items-center justify-between ${currentAnswer === o ? "border-emerald-700 bg-emerald-50 shadow-inner" : "bg-white border-stone-100 hover:border-stone-200"}`}>
+                                                <span className="font-medium">{o}</span> {currentAnswer === o && <Icon name="check" className="w-5 h-5 text-emerald-700 animate-in zoom-in" />}
+                                            </button>
+                                        ))}
+                                        <button type="button" onClick={setCustomChoice} className={`cs-choice-card w-full text-left p-6 border-2 border-dashed rounded-2xl transition-all flex items-center gap-3 text-stone-500 hover:border-stone-400 hover:bg-stone-50 ${isOtherAnswer ? "border-emerald-700 bg-emerald-50 text-emerald-800" : ""}`}>
+                                            <Icon name="pen-line" className="w-5 h-5" />
+                                            <span className="font-medium">Write my own...</span>
+                                        </button>
+                                    </div>
+                                    {isOtherAnswer && (
+                                        <div className="mt-4 animate-in slide-in-from-top-2 duration-300">
+                                            <Label className="mb-2 block">Please specify...</Label>
+                                            <textarea className="w-full p-4 sm:p-6 border-2 border-stone-200 rounded-2xl h-32 focus:border-emerald-700 outline-none transition-all text-base sm:text-lg" placeholder="Type your specific answer here..." value={customAnswer} onChange={e => setAnswers(prev => ({ ...prev, [q.id + "_other"]: e.target.value }))} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) e.preventDefault(); }} />
+                                        </div>
+                                    )}
+                                </div>
+                            ) : (
+                                <div className="space-y-4">
+                                    <textarea className="w-full p-5 sm:p-8 border-2 border-stone-100 rounded-3xl h-56 sm:h-64 text-base sm:text-xl outline-none focus:border-stone-900 transition-all placeholder:text-stone-300" placeholder={q.placeholder} value={typeof currentAnswer === "string" ? currentAnswer : ""} onChange={e => setTextAnswer(e.target.value)} />
+                                    {q.suggestions && q.suggestions.length > 0 && (
+                                        <div className="mt-4">
+                                            <Label className="w-full mb-2 block">Stuck? Try one of these:</Label>
+                                            <div className="cs-suggestion-grid">
+                                                {q.suggestions.map(s => (
+                                                    <button type="button" key={s} onClick={() => setTextAnswer(s)} className="cs-suggestion-card text-xs sm:text-sm px-3 py-3 bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors border border-transparent hover:border-stone-300">
+                                                        {s}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                        <div className="mt-10 pt-6 border-t cs-step-action-bar cs-guided-action-bar">
+                            <div className="cs-step-secondary-actions">
+                                <Button variant="secondary" icon="arrow-left" onClick={goBackStep}>Back</Button>
+                                <Button variant="secondary" icon={softSkipIcon} onClick={handleSoftSkip}>{softSkipLabel}</Button>
+                            </div>
+                            <div className="cs-step-primary-action">
+                                <Button disabled={!hasAnswer} size="lg" iconRight="arrow-right" onClick={goNext}>Continue</Button>
+                            </div>
+                        </div>
+                        <div className="mt-3 flex justify-center sm:justify-end">
+                            <span className="text-xs text-stone-400 font-mono">{safeIdx + 1} of {qs.length} steps</span>
+                        </div>
+                    </div>
+                    {showRight && (
+                        <aside className="cs-output-aside lg:col-span-4 animate-in slide-in-from-right-4 duration-300">
+                            <Card className="cs-refine-card p-6 sticky top-24 bg-white shadow-xl shadow-stone-900/5 border-stone-200">
+                                <Label>So far</Label>
+                                <SerifTitle className="mt-2 text-lg">What we've heard</SerifTitle>
+                                <Hairline className="my-4" />
+                                <div className="space-y-4">
+                                    <div><button type="button" onClick={() => onNav("newsession")} className="w-full text-left hover:bg-stone-100 p-2 -mx-2 rounded-lg transition-colors"><div className="text-xs text-stone-400 uppercase tracking-wider">Goal</div><div className="mt-1 text-stone-800 font-medium italic">"{fuzzyGoal || "General Objective"}"</div></button></div>
+                                    {qs.map((q_item, i) => {
+                                        const answerValue = answers[q_item.id];
+                                        const displayValue = (typeof answerValue === "string" && answerValue.startsWith("Other")) ? (answers[q_item.id + "_other"] || "Write my own...") : answerValue;
+                                        return (
+                                            <button type="button" key={q_item.id} onClick={() => setIdx(i)} disabled={i > safeIdx && !answers[q_item.id]} className={`w-full text-left transition-all group ${i > safeIdx && !answers[q_item.id] ? "opacity-30 cursor-not-allowed" : "hover:bg-stone-100 p-2 -mx-2 rounded-lg"}`}> 
+                                                <div className="flex justify-between items-center">
+                                                    <div className="text-xs text-stone-400 uppercase tracking-wider group-hover:text-emerald-700 transition-colors">{q_item.label.split("·")[1]?.trim() || q_item.label}</div>
+                                                    {answers[q_item.id] && i !== safeIdx && <Icon name="check" className="w-3 h-3 text-emerald-600" />}
+                                                </div>
+                                                <div className={`mt-1 text-sm font-medium truncate ${i === safeIdx ? "text-emerald-800" : "text-stone-800"}`}>{displayValue || (i === safeIdx ? "Answering..." : "—")}</div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                                <div className="p-6 bg-stone-50 rounded-2xl border border-stone-200 mt-auto min-h-[200px] flex flex-col mt-8">
+                                    <div className="flex items-center gap-2 mb-4 text-stone-400 uppercase tracking-widest text-[10px] font-bold">
+                                        <Icon name="sparkles" className="w-3 h-3" />
+                                        Real-time draft
+                                    </div>
+                                    <div className="text-stone-600 text-sm leading-relaxed font-serif italic whitespace-pre-wrap">
+                                        { (typeof compilePrompt === 'function' ? compilePrompt(domain, answers, fuzzyGoal) : "") || "Waiting for your first answer..."}
+                                    </div>
+                                </div>
+                                <p className="mt-3 text-[10px] text-stone-400 uppercase tracking-wider text-center">Refining with every answer...</p>
+                            </Card>
+                        </aside>
+                    )}
+                </div>
+            );
+        };
+
+        const OutputScreen = ({ user, isGuest, onNav, domain, answers, fuzzyGoal, onSave, onShowToast, showRight, setShowRight }) => {
+            const [view, setView] = useState("proof");
+            const [history, setHistory] = useState([{ v: 1, refs: [], prompt: compilePrompt(domain, answers, fuzzyGoal) }]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [copied, setCopied] = useState(false);
+            const [customRef, setCustomRef] = useState("");
+            const [selectedRefs, setSelectedRefs] = useState([]);
+            const [showLimit, setShowLimit] = useState(false);
+            
+            const current = history[currentIndex];
+            const d = getDomain(domain);
+            const proofs = PROOF_EXAMPLES[domain] || PROOF_EXAMPLES.writing;
+            const hasPendingRefinement = selectedRefs.length > 0 || customRef.trim().length > 0;
+
+            const copyToClipboard = async () => {
+                try {
+                    if (navigator.clipboard?.writeText) {
+                        await navigator.clipboard.writeText(current.prompt);
+                    } else {
+                        const temp = document.createElement("textarea");
+                        temp.value = current.prompt;
+                        temp.setAttribute("readonly", "");
+                        temp.style.position = "absolute";
+                        temp.style.left = "-9999px";
+                        document.body.appendChild(temp);
+                        temp.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(temp);
+                    }
+                    onShowToast("Prompt copied to clipboard");
+                } catch (e) {
+                    console.warn("Clearseer: clipboard copy failed", e);
+                    onShowToast("Copy failed — please select and copy manually");
+                }
+            };
+
+            const exportPrompt = () => {
+                let url = "";
+                let element = null;
+                try {
+                    element = document.createElement("a");
+                    const file = new Blob([`CLEARSEER STRATEGIC PROMPT\n==========================\n\nGoal: ${fuzzyGoal || "General Objective"}\nDomain: ${domain}\nVersion: ${current.v}\n\nPROMPT:\n\n${current.prompt}\n\n---\nGenerated by Clearseer. The right way to ask. Revealed.`], {type: 'text/plain'});
+                    url = URL.createObjectURL(file);
+                    element.href = url;
+                    element.download = `clearseer_prompt_v${current.v}.txt`;
+                    document.body.appendChild(element);
+                    element.click();
+                    onShowToast("Prompt exported as .txt");
+                } catch (e) {
+                    console.warn("Clearseer: export failed", e);
+                    onShowToast("Export failed — please copy the prompt manually");
+                } finally {
+                    if (element && element.parentNode) element.parentNode.removeChild(element);
+                    if (url) URL.revokeObjectURL(url);
+                }
+            };
+
+            const toggleRef = (r) => {
+                setSelectedRefs(prev => prev.includes(r) ? prev.filter(x => x !== r) : [...prev, r]);
+            };
+
+            const addVersion = () => {
+                const newRefs = [...selectedRefs];
+                if (customRef.trim()) newRefs.push(customRef.trim());
+
+                if (newRefs.length === 0) {
+                    onShowToast("Choose at least one refinement or describe a change");
+                    return;
+                }
+
+                if (isGuest && history.length >= 4) {
+                    setShowLimit(true);
+                    return;
+                }
+                
+                const newPrompt = compilePrompt(domain, answers, fuzzyGoal, history.length + 1, newRefs);
+                const newHistory = [...history, { v: history.length + 1, refs: newRefs, prompt: newPrompt }];
+                setHistory(newHistory);
+                setCurrentIndex(newHistory.length - 1);
+                setView("proof");
+                setCustomRef("");
+                setSelectedRefs([]);
+            };
+
+            return (
+                <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-10 max-w-[1600px] mx-auto animate-in slide-in-from-bottom-4 duration-700 transition-all">
+                        <div className={`transition-all duration-500 ${showRight ? "px-0" : "px-12"}`}>
+                        <div className="flex justify-between items-start flex-wrap gap-6">
+                            <div>
+                                <div className="flex items-center gap-2 mb-2"><Icon name={d.icon} className={`transition-all ${showRight ? "w-4 h-4" : "w-6 h-6"} text-emerald-700`} /><Label>{d.title} · v{current.v} of {history.length}</Label></div>
+                                <SerifTitle className={`transition-all duration-500 mt-2 ${showRight ? "text-4xl" : "text-5xl"}`}>{fuzzyGoal || "Revealed Prompt"}</SerifTitle>
+                                <p className={`mt-2 text-stone-500 italic transition-all ${showRight ? "text-sm" : "text-base"}`}>{`Based on your ${d.title.toLowerCase()} interview.`}</p>
+                            </div>
+                        <div className="flex flex-wrap gap-2 w-full sm:w-auto sm:justify-end">
+                            <Button variant="secondary" icon="save" onClick={() => isGuest ? onNav("onboarding") : onSave({ title: fuzzyGoal || "New Prompt", objective: current.prompt, domain: domain })}>{isGuest ? "Sign up to save" : "Save to library"}</Button>
+                            <Button variant="secondary" icon={showRight ? "panel-right-close" : "panel-right-open"} onClick={() => setShowRight(!showRight)} className="hidden lg:flex shadow-sm bg-white border-stone-200">
+                                {showRight ? "Hide Panel" : "Show Panel"}
+                            </Button>
+                            <button className="p-2 rounded-full hover:bg-stone-100"><Icon name="more-horizontal" className="w-4 h-4 text-stone-500" /></button>
+                        </div>
+                    </div>
+                    {showLimit ? (
+                        <Card className="mt-10 p-10 bg-stone-900 text-white text-center">
+                            <Icon name="shield" className="w-12 h-12 text-emerald-500 mx-auto mb-6" />
+                            <SerifTitle className="text-3xl text-white">Revision limit reached</SerifTitle>
+                            <p className="mt-4 text-stone-400 max-w-md mx-auto leading-relaxed">Guests can save up to 4 versions per session. Create a free account to unlock unlimited refinements, history tracking, and exports.</p>
+                            <div className="mt-8 cs-fluid-actions justify-center">
+                                <Button variant="accent" size="lg" onClick={() => onNav("onboarding")}>Create free account</Button>
+                                <Button variant="ghost" className="text-white hover:bg-white/10" onClick={() => setShowLimit(false)}>Back to prompt</Button>
+                            </div>
+                        </Card>
+                    ) : (
+                        <Card className="mt-10 p-8 md:p-10 bg-emerald-50/30 border-emerald-200 shadow-xl shadow-emerald-900/5 relative overflow-hidden animate-reveal">
+                            <div className="absolute top-0 left-0 w-1 h-full bg-emerald-600"></div>
+                            <Label className="text-emerald-800 mb-4 block">The Revealed Prompt</Label>
+                            <pre className="font-mono text-stone-800 text-lg leading-relaxed whitespace-pre-wrap custom-scrollbar max-h-[60vh] overflow-y-auto">{current.prompt}</pre>
+                            <Hairline className="my-8" />
+                            <div className="cs-fluid-actions items-stretch sm:items-center">
+                                <Button icon="copy" onClick={copyToClipboard}>Copy prompt</Button>
+                                <Button variant="ghost" icon="download" onClick={exportPrompt}>Export</Button>
+                            </div>
+                        </Card>
+                    )}
+                    <div className="cs-output-sections mt-16 flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:gap-12">
+                        <div className={`cs-output-main ${showRight ? "lg:col-span-8" : "lg:col-span-12"} transition-all duration-500`}>
+                            <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
+                                <div><Label>Proof</Label><SerifTitle className="text-2xl mt-1">What this prompt produces</SerifTitle></div>
+                                <div className="cs-output-tabs cs-scroll-x flex gap-1 w-full sm:w-auto">
+                                    {["proof", "workflow", "versions"].map(t => (
+                                        <button key={t} onClick={() => setView(t)} className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${view === t ? "bg-stone-900 text-white" : "text-stone-500 hover:text-stone-900"}`}>
+                                            {t === "proof" ? "Example output" : t.charAt(0).toUpperCase() + t.slice(1)}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                            <Card className="cs-output-card p-8 min-h-[300px]">
+                                {view === "proof" && <div className="font-serif leading-relaxed text-lg animate-in fade-in"><p className="text-sm font-sans text-stone-500 mb-4 font-normal">{proofs.subject}</p><p>{proofs.body}</p><Hairline className="my-6" /><Button variant="secondary" size="sm" icon="copy">Copy output</Button></div>}
+                                {view === "workflow" && <ol className="space-y-4 text-stone-700 animate-in fade-in"><li>1. Review the revealed prompt above.</li><li>2. Paste it into your preferred LLM.</li><li>3. Evaluate the output against: "{fuzzyGoal}".</li></ol>}
+                                {view === "versions" && (
+                                    <div className="space-y-2 animate-in fade-in">
+                                        {history.map((h, i) => (
+                                            <button type="button" key={h.v} onClick={() => { setCurrentIndex(i); setView("proof"); }} className={`w-full p-4 rounded-xl border text-left flex justify-between items-center transition-all ${currentIndex === i ? "border-emerald-700 bg-emerald-50" : "border-stone-200 hover:border-stone-300"}`}>
+                                                <div><div className="font-medium">Version {h.v} {currentIndex === i && <span className="text-xs text-emerald-700 ml-2 font-normal">current</span>}</div><div className="text-xs text-stone-500 mt-0.5">{h.v === 1 ? "Original Prompt" : `Refinements: ${h.refs.join(", ")}`}</div></div>
+                                                <Icon name="chevron-right" className="w-4 h-4 text-stone-300" />
+                                            </button>
+                                        )).reverse()}
+                                    </div>
+                                )}
+                            </Card>
+                        </div>
+                        {showRight && (
+                            <aside className="lg:col-span-4 animate-in slide-in-from-right-4 duration-300">
+                                <Card className="p-6 sticky top-24 bg-white shadow-xl shadow-stone-900/5 border-stone-200">
+                                <Label>Refine the prompt</Label>
+                                <SerifTitle className="mt-2 text-lg">Make it...</SerifTitle>
+                                <div className="cs-refine-chip-grid mt-4">
+                                    {["Shorter", "Friendlier", "More Formal", "Blog", "Bullet points", "Paragraphs", "Headers and sections", "No hallucinations", "No exaggerations", "Be accurate", "Be factual"].map(l => (
+                                        <Chip key={l} active={selectedRefs.includes(l)} onClick={() => toggleRef(l)}>{l}</Chip>
+                                    ))}
+                                </div>
+                                <Hairline className="my-6" />
+                                <Label>Or describe a change</Label>
+                                <textarea value={customRef} onChange={e => setCustomRef(e.target.value)} className="mt-2 w-full p-4 border rounded-xl text-sm h-32 focus:border-stone-400 outline-none transition-all" placeholder="e.g. mention my 3 years of history" />
+                                <Button className="mt-3 w-full" icon="sparkles" onClick={addVersion} disabled={!hasPendingRefinement}>Refine prompt</Button>
+                                {!hasPendingRefinement && <p className="mt-2 text-xs text-stone-400 text-center">Select one or more refinements, or type a custom change, to activate refinement.</p>}
+                                {isGuest && <p className="mt-3 text-[10px] text-stone-400 text-center uppercase tracking-widest">{history.length} of 4 guest revisions used</p>}
+                            </Card>
+                        </aside>
+                    )}
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
+        const LibraryScreen = ({ savedPrompts, onNav }) => {
+            const [query, setQuery] = useState("");
+            const [filter, setFilter] = useState("all");
+            const filtered = savedPrompts.filter(p => (filter === "all" || p.domain === filter) && (p.title.toLowerCase().includes(query.toLowerCase())));
+            return (
+                <div className="cs-screen px-8 py-12 max-w-5xl mx-auto">
+                    <Label>Your prompt library</Label>
+                    <SerifTitle className="text-4xl mt-3">My prompts</SerifTitle>
+                    <div className="mt-8 flex flex-wrap gap-3 items-center">
+                        <div className="flex-1 min-w-[240px] relative"><Icon name="search" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" /><input className="w-full pl-11 pr-5 py-2.5 border rounded-full outline-none focus:border-stone-400" placeholder="Search your prompts" value={query} onChange={e => setQuery(e.target.value)} /></div>
+                        <div className="flex flex-wrap gap-2"><Chip active={filter === "all"} onClick={() => setFilter("all")}>All</Chip>{DOMAINS.map(d => <Chip key={d.id} icon={d.icon} active={filter === d.id} onClick={() => setFilter(d.id)}>{d.title}</Chip>)}</div>
+                    </div>
+                    <div className="mt-10 grid md:grid-cols-2 gap-4">
+                        {filtered.map(p => <PromptCard key={p.id} prompt={p} onClick={() => onNav("output")} />)}
+                        {filtered.length === 0 && <div className="col-span-full py-20 text-center"><Icon name="library" className="w-12 h-12 text-stone-200 mx-auto mb-4" /><p className="text-stone-500 italic">No prompts found matching your search.</p></div>}
+                    </div>
+                </div>
+            );
+        };
+
+        const TemplatesScreen = ({ onPickDomain, onNav }) => {
+            const [filter, setFilter] = useState("all");
+            return (
+                <div className="cs-screen px-8 py-12 max-w-6xl mx-auto">
+                    <Label>Templates</Label>
+                    <SerifTitle className="text-4xl mt-3">Start with a kind of thinking</SerifTitle>
+                    <div className="mt-8 flex flex-wrap gap-2"><Chip active={filter === "all"} onClick={() => setFilter("all")}>All</Chip>{DOMAINS.map(d => <Chip key={d.id} icon={d.icon} active={filter === d.id} onClick={() => setFilter(d.id)}>{d.title}</Chip>)}</div>
+                    <div className="mt-12 space-y-12">
+                        {DOMAINS.filter(d => filter === "all" || d.id === filter).map(d => {
+                            const items = TEMPLATES.filter(t => t.domain === d.id);
+                            if (items.length === 0) return null;
+                            return (
+                                <div key={d.id}>
+                                    <div className="flex items-center gap-2 mb-6"><Icon name={d.icon} className="w-5 h-5 text-emerald-700" /><h3 className="font-serif text-2xl">{d.title}</h3><span className="text-sm text-stone-400">— {d.blurb}</span></div>
+                                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{items.map(t => <TemplateCard key={t.id} template={t} onClick={() => { onPickDomain(t.domain); onNav("newsession"); }} />)}</div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            );
+        };
+
+        const SettingsScreen = ({ user, isGuest, onCreateAccount, simplified, setSimplified, largeText, setLargeText, onLogout }) => {
+            if (isGuest) return (
+                <div className="cs-screen px-8 py-12 max-w-3xl mx-auto">
+                    <Label>Settings</Label><SerifTitle className="mt-3 text-4xl">Settings unlock with an account</SerifTitle>
+                    <Card className="mt-10 p-8"><Icon name="shield" className="w-6 h-6 text-emerald-700 mb-6" /><h3 className="font-serif text-xl mb-4">What you'll get</h3><ul className="space-y-3 text-sm text-stone-600">{["Private prompt library", "Tone and pace preferences", "Full accessibility options", "Export to Word/PDF"].map(f => <li key={f} className="flex gap-2"><Icon name="check" className="w-4 h-4 text-emerald-700" />{f}</li>)}</ul><Button className="mt-10" onClick={onCreateAccount}>Create free account</Button></Card>
+                </div>
+            );
+            return (
+                <div className="px-8 py-12 max-w-2xl mx-auto">
+                    <Label>Preferences</Label><SerifTitle className="text-4xl mt-3">Settings</SerifTitle>
+                    <Card className="mt-10 divide-y divide-stone-100">
+                        <div className="p-6 flex justify-between items-center"><div><div className="font-medium">Simplified Mode</div><div className="text-xs text-stone-500">Calmer pacing, fewer choices.</div></div><input type="checkbox" checked={simplified} onChange={e => setSimplified(e.target.checked)} className="accent-emerald-700 w-5 h-5" /></div>
+                        <div className="p-6 flex justify-between items-center"><div><div className="font-medium">Larger Text</div><div className="text-xs text-stone-500">Increase reading font size.</div></div><input type="checkbox" checked={largeText} onChange={e => setLargeText(e.target.checked)} className="accent-emerald-700 w-5 h-5" /></div>
+                        <div className="p-6"><div><div className="font-medium">Account</div><div className="text-sm text-stone-600 mt-1">Email: {user.email || "demo@example.com"}</div><Button variant="ghost" className="mt-4 text-red-600 px-0" onClick={onLogout}>Sign out of Clearseer</Button></div></div>
+                    </Card>
+                </div>
+            );
+        };
+
+        const SigninScreen = ({ onNav, onSignin, onShowToast }) => {
+            const [email, setEmail] = useState("");
+            const [password, setPassword] = useState("");
+            return (
+                <div className="h-screen bg-stone-100 flex items-center justify-center p-6">
+                    <Card className="w-full max-w-sm p-12 text-center">
+                        <Brandmark /><SerifTitle className="text-3xl mt-10 mb-2">Sign in</SerifTitle>
+                        <p className="text-stone-400 text-xs mb-8">Demo: test@example.com / 123456</p>
+                        <div className="space-y-3">
+                            <input className="w-full p-4 border rounded-full outline-none focus:border-stone-400" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
+                            <input className="w-full p-4 border rounded-full outline-none focus:border-stone-400" type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
+                            <Button className="w-full" onClick={() => { if (email === "test@example.com" && password === "123456") onSignin(email); else onShowToast("Try test@example.com / 123456"); }}>Sign in</Button>
+                        </div>
+                        <button type="button" className="mt-8 text-sm text-stone-400 underline block w-full" onClick={() => onNav("guest")}>Or continue as guest</button>
+                    </Card>
+                </div>
+            );
+        };
+
+        const MainApp = () => {
+            const safeParse = (key, fallback) => {
+                try {
+                    const item = localStorage.getItem(key) || sessionStorage.getItem(key);
+                    if (!item || item === "undefined" || item === "null") return fallback;
+                    return JSON.parse(item);
+                } catch (e) {
+                    console.error(`Clearseer: Error parsing ${key}`, e);
+                    return fallback;
+                }
+            };
+
+            const safeGetSession = (key, fallback = "") => {
+                try { return sessionStorage.getItem(key) || fallback; }
+                catch (e) { console.warn(`Clearseer: session read failed for ${key}`, e); return fallback; }
+            };
+
+            const safeSetSession = (key, value) => {
+                try { sessionStorage.setItem(key, value); }
+                catch (e) { console.warn(`Clearseer: session write failed for ${key}`, e); }
+            };
+
+            const safeSetLocal = (key, value) => {
+                try { localStorage.setItem(key, value); }
+                catch (e) { console.warn(`Clearseer: local write failed for ${key}`, e); }
+            };
+
+            const [screen, setScreen] = useState(() => safeGetSession("cs_screen", "landing"));
+            const [isLoading, setIsLoading] = useState(true);
+            const contentRef = useRef(null);
+            const [showRight, setShowRight] = useState(true);
+            const [user, setUser] = useState(() => safeParse("cs_user", { name: "Demo User", email: "demo@example.com" }));
+            const [isGuest, setIsGuest] = useState(() => safeParse("cs_guest", false));
+            const [savedPrompts, setSavedPrompts] = useState(() => safeParse("cs_prompts", INITIAL_PROMPTS));
+            const [domain, setDomain] = useState(() => safeGetSession("cs_domain", "writing"));
+            const [fuzzyGoal, setFuzzyGoal] = useState(() => safeGetSession("cs_goal", ""));
+            const [answers, setAnswers] = useState(() => safeParse("cs_answers", {}));
+            const [collapsed, setCollapsed] = useState(() => safeGetSession("cs_collapsed") === "true");
+            const [simplified, setSimplified] = useState(() => safeGetSession("cs_simplified") === "true");
+            const [largeText, setLargeText] = useState(() => safeGetSession("cs_largetext") === "true");
+            const [toast, setToast] = useState({ visible: false, message: "" });
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+            useEffect(() => { setTimeout(() => setIsLoading(false), 500); }, []);
+            useEffect(() => { safeSetSession("cs_screen", screen); }, [screen]);
+            useEffect(() => { safeSetSession("cs_domain", domain); }, [domain]);
+            useEffect(() => { safeSetSession("cs_goal", fuzzyGoal); }, [fuzzyGoal]);
+            useEffect(() => { safeSetSession("cs_answers", JSON.stringify(answers)); }, [answers]);
+            useEffect(() => { safeSetSession("cs_collapsed", String(collapsed)); }, [collapsed]);
+            useEffect(() => { safeSetSession("cs_simplified", String(simplified)); }, [simplified]);
+            useEffect(() => { safeSetSession("cs_largetext", String(largeText)); }, [largeText]);
+
+            const showToast = (message) => {
+                setToast({ visible: true, message });
+                setTimeout(() => setToast({ visible: false, message: "" }), 3000);
+            };
+
+            useEffect(() => { safeSetLocal("cs_user", JSON.stringify(user)); }, [user]);
+            useEffect(() => { safeSetLocal("cs_guest", JSON.stringify(isGuest)); }, [isGuest]);
+            useEffect(() => { safeSetLocal("cs_prompts", JSON.stringify(savedPrompts)); }, [savedPrompts]);
+
+            const logout = () => {
+                try {
+                    localStorage.removeItem("cs_user");
+                    localStorage.removeItem("cs_guest");
+                } catch (e) {
+                    console.warn("Clearseer: logout storage cleanup failed", e);
+                }
+                setUser({ name: "Guest User", email: "" });
+                setIsGuest(false);
+                setScreen("landing");
+            };
+
+            // --- NAVIGATION & ROUTING ---
+            const navigate = (s) => {
+                if (s === "guest") { setIsGuest(true); s = "dashboard"; }
+                else if (s === "landing") { setFuzzyGoal(""); setAnswers({}); }
+                else if (s === "newsession") { setAnswers({}); }
+                
+                setMobileMenuOpen(false);
+                setScreen(s);
+                if (contentRef.current) contentRef.current.scrollTo(0,0);
+            };
+
+            const goBack = () => {
+                // Simplified back logic to avoid state loops
+                if (screen === "guided") navigate("newsession");
+                else if (screen === "summary") navigate("guided");
+                else if (screen === "output") navigate("summary");
+                else navigate("dashboard");
+            };
+
+            useEffect(() => {
+                const handleBrowserBack = (e) => {
+                    // Try to catch the back button and use our internal navigation
+                    goBack();
+                };
+                window.addEventListener('popstate', handleBrowserBack);
+                return () => window.removeEventListener('popstate', handleBrowserBack);
+            }, [screen]);
+
+            const savePrompt = (p) => {
+                setSavedPrompts([{ id: Date.now().toString(), ...p, updated: "Just now", timesUsed: 0 }, ...savedPrompts]);
+                navigate("library");
+            };
+
+            const renderScreenSafe = () => {
+                try {
+                    return renderScreen();
+                } catch (e) {
+                    console.error("Clearseer Render Error:", e);
+                    return (
+                        <div className="p-20 text-center">
+                            <Icon name="alert-triangle" className="w-12 h-12 text-red-500 mx-auto mb-4" />
+                            <h2 className="font-serif text-2xl">Something went wrong</h2>
+                            <p className="text-stone-500 mt-2">The app encountered a small error. Let's try going home.</p>
+                            <Button className="mt-6" onClick={() => navigate("dashboard")}>Return to Dashboard</Button>
+                        </div>
+                    );
+                }
+            };
+
+            const renderScreen = () => {
+                switch(screen) {
+                    case "landing": return <LandingScreen onNav={navigate} />;
+                    case "signin": return <SigninScreen onNav={navigate} onShowToast={showToast} onSignin={(e) => { setUser({ name: "Demo User", email: e }); setIsGuest(false); navigate("dashboard"); }} />;
+                    case "onboarding": return <OnboardingScreen onNav={navigate} onComplete={(d) => { setUser({...user, ...d}); setIsGuest(false); navigate("dashboard"); }} />;
+                    case "dashboard": return <DashboardScreen user={user} onNav={navigate} onPickDomain={setDomain} isGuest={isGuest} savedPrompts={savedPrompts} setFuzzyGoal={setFuzzyGoal} />;
+                    case "newsession": return (
+                        <div className="cs-screen p-8 md:p-12 max-w-3xl mx-auto">
+                            <Label>New session</Label><SerifTitle className="text-4xl mt-3">What are you trying to figure out?</SerifTitle>
+                            <div className="mt-10"><Label>Category</Label><div className="mt-3 flex flex-wrap gap-2">{DOMAINS.map(d => <Chip key={d.id} active={domain === d.id} onClick={()=>setDomain(d.id)} icon={d.icon}>{d.title}</Chip>)}</div></div>
+                            <textarea className="mt-10 w-full p-8 border-2 border-stone-100 rounded-3xl h-64 text-xl outline-none focus:border-stone-900 transition-all resize-none" placeholder="Type your goal here (e.g. 'I need to email my landlord about the sink...')" value={fuzzyGoal} onChange={e => setFuzzyGoal(e.target.value)} />
+                            
+                            <div className="mt-8">
+                                <Label>Or choose a suggested starter</Label>
+                                <div className="mt-4 flex flex-wrap gap-2">
+                                    {[
+                                        { l: "Email my landlord about a repair", d: "writing" },
+                                        { l: "Draft feedback for a teammate", d: "writing" },
+                                        { l: "Why did my sales drop last month?", d: "analysis" },
+                                        { l: "Is it a good time to buy a house?", d: "decision" },
+                                        { l: "Plan a 3-month project roadmap", d: "planning" },
+                                        { l: "Explain how AI actually works", d: "learning" }
+                                    ].map(s => (
+                                        <button key={s.l} onClick={() => { setFuzzyGoal(s.l); setDomain(s.d); }} className="px-4 py-2 text-sm bg-white border border-stone-200 rounded-full hover:border-emerald-700 hover:text-emerald-800 transition-all">
+                                            {s.l}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="mt-12 flex justify-between items-center flex-wrap gap-4 mobile-stack">
+                                <Button variant="secondary" icon="arrow-left" onClick={() => navigate("dashboard")}>Back</Button>
+                                <div className="cs-fluid-actions w-full sm:w-auto justify-end">
+                                    <Button variant="secondary" icon="help-circle" onClick={() => { setFuzzyGoal("General help"); navigate("guided"); }}>I'm not sure / Skip</Button>
+                                    <Button variant="secondary" icon="zap" onClick={() => navigate("output")} disabled={!(fuzzyGoal || "").trim()}>Fast Mode</Button>
+                                    <Button onClick={() => navigate("guided")} disabled={!(fuzzyGoal || "").trim()}>Continue</Button>
+                                </div>
+                            </div>
+                        </div>
+                    );
+                    case "guided": return <GuidedFlowScreen domain={domain} onNav={navigate} answers={answers} setAnswers={setAnswers} fuzzyGoal={fuzzyGoal} setDomain={setDomain} showRight={showRight} setShowRight={setShowRight} />;
+                    case "summary": return (
+                        <div className="cs-screen p-8 md:p-12 max-w-3xl mx-auto animate-in slide-in-from-bottom-4 duration-500">
+                            <Label>Review</Label><SerifTitle className="text-4xl mt-3">Does this sound right?</SerifTitle>
+                            <Card className="mt-10 p-8">
+                                <div className="space-y-2 border-t border-stone-100 pt-6">
+                                    {(QUESTIONS[domain] || []).map((q_item, i) => {
+                                        const v = answers[q_item.id];
+                                        const finalValue = (v && typeof v === 'string' && v.startsWith("Other")) ? answers[q_item.id + "_other"] : v;
+                                        return (
+                                            <div key={q_item.id} className="cs-summary-row py-5 grid grid-cols-4 gap-6 border-b border-stone-50 last:border-0">
+                                                <Label className="pt-1">Step {i + 1}</Label>
+                                                <div className="col-span-3 text-stone-800 leading-relaxed font-medium">
+                                                    {finalValue ? String(finalValue) : <span className="text-stone-300 italic">Not answered</span>}
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </Card>
+                            <div className="mt-10 cs-step-action-bar cs-review-action-bar">
+                                <div className="cs-step-secondary-actions">
+                                    <Button variant="secondary" icon="arrow-left" onClick={(e) => { e.preventDefault(); navigate("guided"); }}>Back</Button>
+                                </div>
+                                <div className="cs-step-primary-action">
+                                    <Button size="lg" iconRight="arrow-right" onClick={(e) => { e.preventDefault(); navigate("output"); }}>Reveal the prompt</Button>
+                                </div>
+                            </div>
+                        </div>
+                    );
+                    case "output": return <OutputScreen user={user} isGuest={isGuest} onNav={navigate} domain={domain} answers={answers} fuzzyGoal={fuzzyGoal} onSave={savePrompt} onShowToast={showToast} showRight={showRight} setShowRight={setShowRight} />;
+                    case "library": 
+                        if (isGuest) return (
+                            <div className="cs-screen px-8 py-12 max-w-3xl mx-auto">
+                                <Label>Library</Label><SerifTitle className="mt-3 text-4xl">Save your prompts forever</SerifTitle>
+                                <Card className="mt-10 p-10 text-center border-stone-200">
+                                    <Icon name="library" className="w-12 h-12 text-stone-200 mx-auto mb-6" />
+                                    <h3 className="font-serif text-2xl mb-4">The prompt library is for members</h3>
+                                    <p className="text-stone-500 max-w-sm mx-auto mb-10 leading-relaxed">Guests can reveal and copy prompts, but you'll need a free account to build your private library, search history, and export to PDF.</p>
+                                    <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+                                        <Button onClick={() => navigate("onboarding")}>Create free account</Button>
+                                        <Button variant="ghost" onClick={() => navigate("dashboard")}>Return home</Button>
+                                    </div>
+                                </Card>
+                            </div>
+                        );
+                        return <LibraryScreen savedPrompts={savedPrompts} onNav={navigate} />;
+                    case "templates": return <TemplatesScreen onPickDomain={setDomain} onNav={navigate} />;
+                    case "settings": return <SettingsScreen user={user} isGuest={isGuest} onCreateAccount={() => navigate("onboarding")} simplified={simplified} setSimplified={setSimplified} largeText={largeText} setLargeText={setLargeText} onLogout={logout} />;
+                    case "help": return <div className="cs-screen p-8 md:p-12 max-w-3xl mx-auto"><Label>Support</Label><SerifTitle className="text-4xl mt-3">Help</SerifTitle><div className="mt-10">{FAQS.map((f, i) => <FAQItem key={i} q={f.q} a={f.a} />)}</div></div>;
+                    default: return <LandingScreen onNav={navigate} />;
+                }
+            };
+
+            const isPublic = ["landing", "onboarding", "signin"].includes(screen);
+
+            return (
+                <div className={`cs-app-shell flex h-[100dvh] overflow-hidden ${largeText ? "large-text" : ""}`}>
+                    {!isPublic && <Sidebar currentScreen={screen} onNavigate={navigate} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} isGuest={isGuest} user={user} simplified={simplified} onLogout={logout} />}
+                    <div className="flex-1 flex flex-col min-w-0">
+                        {!isPublic && (
+                            <header className="min-h-14 bg-white/90 backdrop-blur-md border-b border-stone-200 flex items-center justify-between gap-3 px-4 sm:px-6 sticky top-0 z-20 shadow-sm">
+                                <div className="flex items-center gap-2 sm:gap-3 text-sm min-w-0">
+                                    <button onClick={() => navigate("dashboard")} className="flex items-center gap-2 text-stone-400 font-serif italic hover:text-stone-900 transition-colors group">
+                                        <Icon name="sparkles" className="w-4 h-4 text-stone-300 group-hover:text-amber-500 transition-colors" />
+                                        Clearseer
+                                    </button>
+                                    <Icon name="chevron-right" className="w-3 h-3 text-stone-300" />
+                                    <span className="font-medium text-stone-900 capitalize tracking-tight">
+                                        {screen === "newsession" ? "New Session" : 
+                                         screen === "guided" ? `${domain.charAt(0).toUpperCase() + domain.slice(1)} Interview` : 
+                                         screen === "output" ? "Revealed Prompt" : 
+                                         screen === "summary" ? "Final Review" : 
+                                         screen === "library" ? "My Prompt Library" :
+                                         screen === "templates" ? "Browse Templates" : 
+                                         screen.charAt(0).toUpperCase() + screen.slice(1)}
+                                    </span>
+                                </div>
+                                <div className="flex gap-2 shrink-0">
+                                    <Button variant="ghost" size="sm" icon="library" onClick={() => navigate("library")} className="hidden md:inline-flex">Library</Button>
+                                    <Button variant="accent" size="sm" icon="plus" onClick={() => navigate("newsession")} className="hidden sm:inline-flex">New session</Button>
+                                    <button type="button" onClick={() => setMobileMenuOpen(true)} className="md:hidden tap-target w-11 h-11 rounded-full bg-stone-900 text-white flex items-center justify-center shadow-sm" aria-label="Open menu">
+                                        <Icon name="menu" className="w-5 h-5 text-white" />
+                                    </button>
+                                </div>
+                            </header>
+                        )}
+                        {!isPublic && <MobileFlyout currentScreen={screen} onNavigate={navigate} isGuest={isGuest} user={user} simplified={simplified} open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} onLogout={logout} />}
+                        {isGuest && !isPublic && <div className="bg-amber-50 border-b border-amber-100 px-4 sm:px-8 py-2.5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-sm shrink-0"><div className="flex items-center gap-2 text-stone-700"><Icon name="sparkles" className="w-3.5 h-3.5 text-amber-600" /><span>Trying as a guest. Your work won't be saved.</span></div><button className="underline font-medium text-stone-900" onClick={() => navigate("onboarding")}>Create account</button></div>}
+                        <div ref={contentRef} className="cs-wrap-anywhere flex-1 overflow-auto custom-scrollbar relative scroll-smooth pb-4">
+                            {isLoading ? (
+                                <div className="h-full flex flex-col items-center justify-center animate-in fade-in duration-700">
+                                    <Brandmark size="lg" />
+                                    <p className="mt-6 text-stone-400 font-serif italic animate-pulse">Establishing clarity...</p>
+                                </div>
+                            ) : renderScreenSafe()}
+                            <Toast visible={toast.visible} message={toast.message} />
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        try {
+            const root = ReactDOM.createRoot(document.getElementById('root'));
+            root.render(<MainApp />);
+        } catch (e) {
+            console.error("Clearseer boot error:", e);
+            const rootEl = document.getElementById('root');
+            if (rootEl) {
+                rootEl.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fafaf9;font-family:Inter,Arial,sans-serif;padding:24px;"><div style="max-width:560px;background:white;border:1px solid #e7e5e4;border-radius:24px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.06);"><h1 style="font-family:serif;font-size:32px;margin:0 0 12px;color:#1c1917;">Clearseer could not start.</h1><p style="color:#57534e;line-height:1.6;margin:0;">Please refresh the page. If this repeats, open the browser console and check the first red error.</p></div></div>';
+            }
+        }
+    </script>
+</body>
+</html>
